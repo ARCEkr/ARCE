@@ -1527,4 +1527,30 @@ window.ARCE_AI = async function(prompt, task = "general") {
 };
 </script>
 
+<div id="arce-test-area" style="padding:20px;text-align:center;">
+  <button id="arce-test-btn">
+    ARCE AI 연결 테스트
+  </button>
+  <pre id="arce-test-result"></pre>
+</div>
+
+<script>
+document.getElementById("arce-test-btn")
+  .addEventListener("click", async function() {
+    const result = document.getElementById("arce-test-result");
+    result.textContent = "Gemini 응답 대기 중...";
+
+    try {
+      const answer = await window.ARCE_AI(
+        "ARCE 연결 테스트야. 정상 연결됐다면 OK라고 답해줘.",
+        "connection_test"
+      );
+
+      result.textContent = "연결 성공!\n\n" + answer;
+    } catch (error) {
+      result.textContent = "연결 실패: " + error.message;
+    }
+  });
+</script>
+
 </body></html>
