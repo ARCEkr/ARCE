@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ARCE — Precision AI Mindmap</title>
-  <meta name="claude:search" content="ARCE 웹사이트 인트로 애니메이션 및 애플 스타일 랜딩 페이지입니다. 중앙 로고 주변으로 메뉴 마인드맵이 순서대로 펼쳐집니다. 로그인 화면이 포함되어 있습니다.">
+  <meta name="claude:search" content="ARCE 웹사이트 인트로 애니메이션 및 애플 스타일 랜딩 페이지입니다. 중앙 로고 주변으로 메뉴 마인드맵이 순서대로 펼쳐집니다. 로그인과 회원가입 화면이 포함되어 있습니다.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     globalThis.tailwind = globalThis.tailwind || {};
@@ -177,7 +177,6 @@
     @keyframes cineVisual { from { transform: translateY(28px) scale(1.06); } to { transform: none; } }
     @keyframes cineGlow { from { opacity: .65; transform: scale(.94); } to { opacity: 1; transform: scale(1.08); } }
     @keyframes cineIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-    @keyframes cineSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
     .hero-stagger-1 { animation: cineHead 900ms var(--ease-cine) 80ms both; }
     .hero-stagger-2 { animation: cineRise 800ms var(--ease-cine) 200ms both; }
@@ -308,21 +307,22 @@
     }
     #scrim.on { opacity: 1; pointer-events: auto; }
 
-    /* 로그인 화면 (#loginPage): 해시 #login 일 때 전체 화면으로 표시 */
-    #loginPage {
+    /* 인증 화면 공통 (로그인 #login, 회원가입 #signup) */
+    .auth-page {
       position: fixed; inset: 0; z-index: 46; background: var(--bg); color: var(--fg);
       display: flex; align-items: center; justify-content: center; overflow-y: auto;
       padding: calc(env(safe-area-inset-top, 0px) + 64px) 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
       opacity: 0; transition: opacity 0.3s ease;
     }
-    #loginPage.on { opacity: 1; }
-    #loginPage[hidden] { display: none; }
-    #loginBack {
+    .auth-page.on { opacity: 1; }
+    .auth-page[hidden] { display: none; }
+    .auth-back {
       position: fixed; left: 16px; top: 58px; z-index: 47; background: var(--surface);
       border: 1px solid var(--border); border-radius: 9999px; color: var(--fg); font-size: 18px;
       width: 40px; height: 40px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
-    #loginBack:hover { border-color: var(--primary); background: var(--surface-elevated); }
+    .auth-back:hover { border-color: var(--primary); background: var(--surface-elevated); }
     .login-card {
       width: 100%; max-width: 380px; padding: 32px 24px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 24px;
@@ -332,7 +332,7 @@
     .login-card h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
     .login-sub { margin: 0 0 24px; font-size: 14px; color: var(--fg-muted); text-align: center; }
     .login-card label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--fg-muted); }
-    .login-card input[type="text"], .login-card input[type="password"] {
+    .login-card input[type="text"], .login-card input[type="email"], .login-card input[type="password"] {
       width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface-elevated); color: var(--fg); font: 16px 'Noto Sans KR', sans-serif;
     }
@@ -341,18 +341,45 @@
     .login-row .remember { display: flex; align-items: center; gap: 6px; color: var(--fg); cursor: pointer; margin: 0; }
     .login-card a { color: var(--primary); text-decoration: none; }
     .login-card a:hover { text-decoration: underline; }
-    #submitBtn {
+
+    .field-row { display: flex; gap: 8px; align-items: stretch; }
+    .field-row input { flex: 1; min-width: 0; }
+    .check-btn {
+      flex-shrink: 0; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--fg); font: 600 13px 'Noto Sans KR', sans-serif; cursor: pointer;
+      transition: border-color .15s ease, opacity .15s ease;
+    }
+    .check-btn:hover { border-color: var(--primary); }
+    .check-btn:disabled { opacity: .5; cursor: default; }
+    .hint { min-height: 18px; margin: 6px 2px 0; font-size: 12px; color: var(--fg-muted); }
+    .hint.ok { color: #0F766E; }
+    .hint.err { color: #B45309; }
+    html:not(.light) .hint.ok { color: #34D399; }
+    html:not(.light) .hint.err { color: #F59E0B; }
+
+    .terms {
+      display: flex; align-items: flex-start; gap: 8px; margin: 18px 0 0; font-size: 13px; color: var(--fg); cursor: pointer; line-height: 1.5;
+    }
+    .terms input { margin-top: 3px; flex-shrink: 0; }
+
+    #submitBtn, #signupBtn {
       width: 100%; height: 50px; margin-top: 22px; border: 0; border-radius: 9999px; background: var(--primary);
       color: var(--on-primary); font: 600 16px 'Noto Sans KR', sans-serif; cursor: pointer;
       transition: background-color .15s ease, opacity .15s ease, transform 320ms var(--ease-cine);
     }
-    #submitBtn:hover { background: var(--primary-hover); }
-    #submitBtn:active { transform: scale(.98); }
-    #submitBtn:disabled { opacity: .5; cursor: default; }
-    #loginMsg { min-height: 20px; margin: 14px 0 0; font-size: 13px; text-align: center; color: #B45309; }
-    html:not(.light) #loginMsg { color: #F59E0B; }
+    #submitBtn:hover, #signupBtn:hover { background: var(--primary-hover); }
+    #submitBtn:active, #signupBtn:active { transform: scale(.98); }
+    #submitBtn:disabled, #signupBtn:disabled { opacity: .5; cursor: default; }
+    .auth-msg { min-height: 20px; margin: 14px 0 0; font-size: 13px; text-align: center; color: #B45309; }
+    html:not(.light) .auth-msg { color: #F59E0B; }
     .login-foot { margin-top: 20px; font-size: 14px; color: var(--fg-muted); text-align: center; }
-    .login-foot span { margin-left: 8px; color: var(--fg-muted); opacity: .7; }
+    .done-icon {
+      width: 56px; height: 56px; margin: 8px auto 16px; border-radius: 9999px; background: var(--surface-elevated);
+      display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 28px;
+    }
+    .done-text { margin: 0 0 8px; font-size: 15px; line-height: 1.6; text-align: center; color: var(--fg); }
+    .done-sub { margin: 0; font-size: 13px; line-height: 1.6; text-align: center; color: var(--fg-muted); }
+    #signupDone .done-link { display: block; margin-top: 22px; text-align: center; font-size: 14px; color: var(--primary); }
 
     #wipe { position: fixed; inset: 0; z-index: 30; pointer-events: none; transform: translateX(-100%); }
     #wipe.go { animation: wipe 0.85s ease-in-out forwards; }
@@ -368,7 +395,7 @@
     #engine img, #showcase img { scale: 1.12; translate: 0 var(--py, 0px); }
     main .reveal { transition: opacity 850ms var(--ease-cine), transform 850ms var(--ease-cine); }
     main .reveal.settled { transition: opacity 850ms var(--ease-cine), transform 450ms var(--ease-cine), box-shadow 450ms var(--ease-cine); }
-    main [data-component-type="button"], #top button, #side button, #back2, #theme, #loginBack {
+    main [data-component-type="button"], #top button, #side button, #back2, #theme, .auth-back, .check-btn {
       transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out,
                   transform 320ms var(--ease-cine), box-shadow 320ms var(--ease-cine);
     }
@@ -377,7 +404,7 @@
       main [data-component-variant="primary"]:hover { box-shadow: 0 10px 24px -10px rgba(0, 113, 227, .55); }
       main .reveal.is-visible[data-component-type="card"]:hover { transform: translateY(-4px) scale(1.012); box-shadow: 0 22px 44px -16px rgba(0, 0, 0, .22); }
     }
-    main [data-component-type="button"]:active, #back2:active, #theme:active, #loginBack:active { transform: scale(.97); box-shadow: none; }
+    main [data-component-type="button"]:active, #back2:active, #theme:active, .auth-back:active { transform: scale(.97); box-shadow: none; }
     #top button:active { transform: scale(.94); }
     main .reveal.is-visible[data-component-type="card"]:active { transform: scale(.985); }
     body.exp #back2 { animation: cineIn 320ms var(--ease-cine) both; }
@@ -424,9 +451,9 @@
   </nav>
   <div id="scrim"></div>
 
-  <!-- 로그인 화면: 모달 대신 전체 화면으로 표시 (#login 해시) -->
-  <div id="loginPage" hidden>
-    <button id="loginBack" aria-label="뒤로">←</button>
+  <!-- 로그인 화면 (#login) -->
+  <div id="loginPage" class="auth-page" hidden>
+    <button class="auth-back" data-back aria-label="뒤로">←</button>
     <main class="login-card">
       <div class="login-brand">
         <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -453,10 +480,72 @@
         </div>
 
         <button id="submitBtn" type="submit">로그인</button>
-        <p id="loginMsg" role="alert"></p>
+        <p id="loginMsg" class="auth-msg" role="alert"></p>
       </form>
 
-      <p class="login-foot">계정이 없으신가요?<span>회원가입 준비 중</span></p>
+      <p class="login-foot">계정이 없으신가요? <a href="#signup">회원가입</a></p>
+    </main>
+  </div>
+
+  <!-- 회원가입 화면 (#signup) -->
+  <div id="signupPage" class="auth-page" hidden>
+    <button class="auth-back" data-back aria-label="뒤로">←</button>
+    <main class="login-card">
+      <div class="login-brand">
+        <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="#0071E3" stroke-width="2" stroke-opacity=".35"></circle>
+          <path d="M9 21L16 10L23 21" stroke="#0071E3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        ARCE
+      </div>
+
+      <div id="signupForm-wrap">
+        <h1>회원가입</h1>
+        <p class="login-sub">계정 하나로 시험, 학습, 성적, AI 학습 지원을 모두 이용하세요.</p>
+
+        <form id="signupForm" novalidate>
+          <label for="su_username">아이디</label>
+          <div class="field-row">
+            <input id="su_username" name="username" type="text" autocomplete="username" maxlength="20" placeholder="영문 소문자, 숫자, _ (4~20자)" required>
+            <button type="button" class="check-btn" data-check="username">중복 확인</button>
+          </div>
+          <p id="usernameHint" class="hint"></p>
+
+          <label for="su_email">이메일</label>
+          <div class="field-row">
+            <input id="su_email" name="email" type="email" autocomplete="email" placeholder="example@mail.com" required>
+            <button type="button" class="check-btn" data-check="email">중복 확인</button>
+          </div>
+          <p id="emailHint" class="hint"></p>
+
+          <label for="su_password">비밀번호</label>
+          <input id="su_password" name="password" type="password" autocomplete="new-password" placeholder="8자 이상, 영문과 숫자 포함" required>
+
+          <label for="su_password2">비밀번호 확인</label>
+          <input id="su_password2" name="password2" type="password" autocomplete="new-password" required>
+          <p id="passwordHint" class="hint"></p>
+
+          <label class="terms" for="su_terms">
+            <input id="su_terms" name="terms" type="checkbox" required>
+            <span>
+              <a href="/terms" target="_blank" rel="noopener">이용약관</a> 및
+              <a href="/privacy" target="_blank" rel="noopener">개인정보 처리방침</a>에 동의합니다. (필수)
+            </span>
+          </label>
+
+          <button id="signupBtn" type="submit">가입하기</button>
+          <p id="signupMsg" class="auth-msg" role="alert"></p>
+        </form>
+
+        <p class="login-foot">이미 계정이 있으신가요? <a href="#login">로그인</a></p>
+      </div>
+
+      <div id="signupDone" hidden>
+        <div class="done-icon" aria-hidden="true">✉</div>
+        <p class="done-text"><strong id="doneEmail"></strong> 주소로 인증 메일을 보냈습니다.</p>
+        <p class="done-sub">메일의 인증 링크를 누르면 계정이 활성화됩니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>
+        <a href="#login" class="done-link">로그인 화면으로 이동</a>
+      </div>
     </main>
   </div>
 
@@ -935,36 +1024,48 @@
     });
     $('back2').onclick = goBack;
 
-    /* 6. 로그인 (해시 #login 으로 라우팅) */
-    const showLoginPage = on => {
-      const page = $('loginPage');
-      if (on) {
-        page.hidden = false;
-        requestAnimationFrame(() => page.classList.add('on'));
-        setTimeout(() => $('identifier').focus(), 200);
-      } else {
-        page.classList.remove('on');
-        setTimeout(() => { page.hidden = true; }, 300);
+    /* 6. 라우팅: #login / #signup */
+    const AUTH_PAGES = { login: $('loginPage'), signup: $('signupPage') };
+
+    const showAuthPage = name => {
+      Object.entries(AUTH_PAGES).forEach(([key, el]) => {
+        if (key === name) {
+          el.hidden = false;
+          requestAnimationFrame(() => el.classList.add('on'));
+        } else if (!el.hidden) {
+          el.classList.remove('on');
+          setTimeout(() => { if (!el.classList.contains('on')) el.hidden = true; }, 300);
+        }
+      });
+      if (name === 'login') setTimeout(() => $('identifier').focus(), 200);
+      if (name === 'signup') setTimeout(() => $('su_username').focus(), 200);
+    };
+
+    const syncRoute = () => {
+      const h = location.hash;
+      if (h === '#login') showAuthPage('login');
+      else if (h === '#signup') showAuthPage('signup');
+      else showAuthPage(null);
+    };
+
+    const openLogin = () => { if (location.hash !== '#login') location.hash = 'login'; };
+    const openSignup = () => { if (location.hash !== '#signup') location.hash = 'signup'; };
+    const closeAuth = () => {
+      if (location.hash === '#login' || location.hash === '#signup') {
+        history.pushState('', document.title, location.pathname + location.search);
       }
+      showAuthPage(null);
     };
 
-    const openLogin = () => {
-      if (location.hash !== '#login') location.hash = 'login';
-    };
-    const closeLogin = () => {
-      if (location.hash === '#login') history.pushState('', document.title, location.pathname + location.search);
-      showLoginPage(false);
-    };
-
-    const syncRoute = () => showLoginPage(location.hash === '#login');
     window.addEventListener('hashchange', syncRoute);
+    document.querySelectorAll('.auth-back').forEach(b => b.addEventListener('click', closeAuth));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
 
     $('authBtn').onclick = openLogin;
     $('heroStartBtn').onclick = openLogin;
     $('bottomStartBtn').onclick = openLogin;
-    $('loginBack').onclick = closeLogin;
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLogin(); });
 
+    /* 7. 로그인 */
     const LOGIN_MESSAGES = {
       INVALID_CREDENTIALS: '아이디(또는 이메일) 또는 비밀번호가 올바르지 않습니다.',
       EMAIL_NOT_VERIFIED: '이메일 인증이 완료되지 않았습니다. 받은 메일함의 인증 링크를 확인해 주세요.',
@@ -1011,7 +1112,172 @@
       }
     });
 
-    /* 테마 전환 */
+    /* 8. 회원가입 */
+    const USERNAME_RE = /^[a-z0-9_]{4,20}$/;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const PASSWORD_RE = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+    const signupForm = $('signupForm');
+    const signupMsg = $('signupMsg');
+    const signupBtn = $('signupBtn');
+    const suUsername = $('su_username');
+    const suEmail = $('su_email');
+    const suPassword = $('su_password');
+    const suPassword2 = $('su_password2');
+    const suTerms = $('su_terms');
+
+    // 중복 확인을 통과한 값만 기억한다. 값이 바뀌면 다시 확인해야 한다.
+    const checked = { username: null, email: null };
+
+    const HINT_IDS = { username: 'usernameHint', email: 'emailHint' };
+    const DEFAULT_HINTS = {
+      username: '영문 소문자, 숫자, 밑줄(_)만 사용할 수 있습니다.',
+      email: '인증 메일을 이 주소로 보내드립니다.',
+    };
+
+    const setHint = (id, text, state = '') => {
+      const el = $(id);
+      el.textContent = text;
+      el.className = 'hint' + (state ? ' ' + state : '');
+    };
+
+    // 아이디는 소문자로 고정
+    suUsername.addEventListener('input', () => {
+      const pos = suUsername.selectionStart;
+      const cleaned = suUsername.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
+      if (cleaned !== suUsername.value) suUsername.value = cleaned;
+      if (suUsername.value !== checked.username) checked.username = null;
+      setHint(HINT_IDS.username, DEFAULT_HINTS.username);
+      suUsername.setSelectionRange(pos, pos);
+    });
+
+    suEmail.addEventListener('input', () => {
+      if (suEmail.value.trim() !== checked.email) checked.email = null;
+      setHint(HINT_IDS.email, DEFAULT_HINTS.email);
+    });
+
+    const checkAvailability = async type => {
+      const input = type === 'username' ? suUsername : suEmail;
+      const value = input.value.trim();
+      const hintId = HINT_IDS[type];
+      const btn = document.querySelector(`[data-check="${type}"]`);
+
+      if (type === 'username' && !USERNAME_RE.test(value)) {
+        checked.username = null;
+        return setHint(hintId, '아이디는 4~20자의 영문 소문자, 숫자, 밑줄(_)만 사용할 수 있습니다.', 'err');
+      }
+      if (type === 'email' && !EMAIL_RE.test(value)) {
+        checked.email = null;
+        return setHint(hintId, '올바른 이메일 형식이 아닙니다.', 'err');
+      }
+
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = '확인 중';
+      setHint(hintId, '확인하는 중입니다…');
+
+      try {
+        const res = await fetch(`/api/auth/check?type=${type}&value=${encodeURIComponent(value)}`, {
+          method: 'GET',
+          credentials: 'same-origin',
+        });
+        if (!res.ok) throw new Error('check failed');
+        const data = await res.json();
+        if (data.available) {
+          checked[type] = value;
+          setHint(hintId, type === 'username' ? '사용할 수 있는 아이디입니다.' : '사용할 수 있는 이메일입니다.', 'ok');
+        } else {
+          checked[type] = null;
+          setHint(hintId, type === 'username' ? '이미 사용 중인 아이디입니다.' : '이미 가입된 이메일입니다.', 'err');
+        }
+      } catch {
+        checked[type] = null;
+        setHint(hintId, '확인에 실패했습니다. 네트워크를 확인해 주세요.', 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    };
+
+    document.querySelectorAll('[data-check]').forEach(btn => {
+      btn.addEventListener('click', () => checkAvailability(btn.dataset.check));
+    });
+
+    suPassword2.addEventListener('input', () => {
+      if (!suPassword2.value) return setHint('passwordHint', '');
+      if (suPassword.value === suPassword2.value) setHint('passwordHint', '비밀번호가 일치합니다.', 'ok');
+      else setHint('passwordHint', '비밀번호가 일치하지 않습니다.', 'err');
+    });
+
+    const showSignupError = text => {
+      signupMsg.textContent = text;
+    };
+
+    const SIGNUP_MESSAGES = {
+      USERNAME_TAKEN: '이미 사용 중인 아이디입니다.',
+      EMAIL_TAKEN: '이미 가입된 이메일입니다.',
+      VALIDATION_ERROR: '입력값을 다시 확인해 주세요.',
+      TOO_MANY_REQUESTS: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+    };
+
+    signupForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      signupMsg.textContent = '';
+
+      const username = suUsername.value.trim();
+      const email = suEmail.value.trim();
+      const password = suPassword.value;
+      const password2 = suPassword2.value;
+
+      if (!USERNAME_RE.test(username)) return showSignupError('아이디는 4~20자의 영문 소문자, 숫자, 밑줄(_)만 사용할 수 있습니다.');
+      if (checked.username !== username) return showSignupError('아이디 중복 확인을 해 주세요.');
+      if (!EMAIL_RE.test(email)) return showSignupError('올바른 이메일 형식이 아닙니다.');
+      if (checked.email !== email) return showSignupError('이메일 중복 확인을 해 주세요.');
+      if (!PASSWORD_RE.test(password)) return showSignupError('비밀번호는 8자 이상이며 영문과 숫자를 모두 포함해야 합니다.');
+      if (password !== password2) return showSignupError('비밀번호가 일치하지 않습니다.');
+      if (!suTerms.checked) return showSignupError('이용약관에 동의해 주세요.');
+
+      signupBtn.disabled = true;
+      signupBtn.textContent = '가입 처리 중…';
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password, agreeTerms: true }),
+        });
+
+        if (res.status === 201 || res.ok) {
+          $('doneEmail').textContent = email;
+          $('signupForm-wrap').hidden = true;
+          $('signupDone').hidden = false;
+          signupForm.reset();
+          checked.username = null;
+          checked.email = null;
+          return;
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (data.code === 'USERNAME_TAKEN') {
+          checked.username = null;
+          setHint(HINT_IDS.username, '이미 사용 중인 아이디입니다.', 'err');
+        }
+        if (data.code === 'EMAIL_TAKEN') {
+          checked.email = null;
+          setHint(HINT_IDS.email, '이미 가입된 이메일입니다.', 'err');
+        }
+        showSignupError(SIGNUP_MESSAGES[data.code] || '가입에 실패했습니다. 다시 시도해 주세요.');
+        suPassword.value = '';
+        suPassword2.value = '';
+      } catch {
+        showSignupError('네트워크 연결을 확인해 주세요.');
+      } finally {
+        signupBtn.disabled = false;
+        signupBtn.textContent = '가입하기';
+      }
+    });
+
+    /* 9. 테마 전환 */
     const theme = $('theme');
     const wipe = $('wipe');
     theme.onclick = () => {
@@ -1024,7 +1290,7 @@
       }, 420);
     };
 
-    /* 7. AI 연결 상태 */
+    /* 10. AI 연결 상태 */
     const AI_TEXT = { checking: 'AI 확인 중', busy: 'AI 응답 중', online: 'AI 연결됨', offline: 'AI 연결 안됨' };
     const setAiStatus = state => {
       aiEl.textContent = AI_TEXT[state];
@@ -1071,7 +1337,7 @@
       return data.answer;
     };
 
-    /* 8. 스크롤 reveal */
+    /* 11. 스크롤 reveal */
     const reveals = document.querySelectorAll('.reveal');
     let scrollArmed = false;
     const armScrollReveal = () => {
@@ -1096,19 +1362,20 @@
     };
     window.addEventListener('scroll', armScrollReveal, { once: true, passive: true });
 
-    /* 9. 인트로 & 시작 */
-    setTimeout(() => logo.classList.add('show'), 50);
-    setTimeout(() => logo.classList.add('shrink'), 1200);
+    /* 12. 인트로 & 시작 */
+    const logo_ = logo;
+    setTimeout(() => logo_.classList.add('show'), 50);
+    setTimeout(() => logo_.classList.add('shrink'), 1200);
     setTimeout(() => document.body.classList.add('b'), 1200);
     setTimeout(() => {
-      logo.classList.add('live');
+      logo_.classList.add('live');
       render();
     }, 2800);
 
     checkAiOnLoad();
     syncRoute();
 
-    /* 10. 스크롤 패럴랙스 & 헤더 */
+    /* 13. 스크롤 패럴랙스 & 헤더 */
     (() => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
