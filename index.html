@@ -1498,4 +1498,33 @@ theme.onclick = () => {
 </script>
 
 
+<script>
+window.ARCE_AI = async function(prompt, task = "general") {
+  try {
+    const response = await fetch("/api/gemini", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: prompt,
+        task: task
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "AI 연결에 실패했습니다.");
+    }
+
+    return data.answer;
+
+  } catch (error) {
+    console.error("ARCE AI Error:", error);
+    throw error;
+  }
+};
+</script>
+
 </body></html>
