@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ success: false, error: '잘못된 요청입니다.' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.ARCE_API_KEY;
   const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
   if (!apiKey) {
     return res.status(500).json({ success: false, error: '서버에 GEMINI_API_KEY가 설정되지 않았습니다.' });
