@@ -172,11 +172,12 @@
     background: var(--surface);
     border-radius: 8px;
   }
+
+  /* AI 상태 표시 */
   .ai {
-    font-family: 'Red Hat Mono', monospace;
+    font-family: 'Noto Sans KR', sans-serif;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.08em;
     padding: 5px 10px;
     border-radius: 9999px;
     border: 1px solid var(--border);
@@ -186,6 +187,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
   .ai::before {
     content: "";
@@ -194,8 +196,18 @@
     height: 6px;
     border-radius: 50%;
     background: var(--fg-muted);
+    transition: background-color 0.2s ease;
   }
+  .ai.online { color: var(--fg); }
   .ai.online::before { background: #0F766E; }
+  .ai.offline { color: #B45309; border-color: rgba(180, 83, 9, 0.45); }
+  .ai.offline::before { background: #B45309; }
+  .ai.busy::before { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @media (max-width: 380px) { .ai { font-size: 10px; padding: 4px 8px; } }
 
   /* 중앙 로고 & 궤도 */
   #stage {
@@ -516,7 +528,10 @@
     50% { transform: translateX(0); }
     100% { transform: translateX(100%); }
   }
-  @media (prefers-reduced-motion: reduce) { #atmo i, #dust, .A, .O, .flow { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    #atmo i, #dust, .A, .O, .flow { animation: none; }
+    .ai.busy::before { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -525,7 +540,7 @@
   <div class="brand">ARCE</div>
   <div id="svc">MIND MAP</div>
   <div class="right">
-    <span id="ai" class="ai">AI 확인 전</span>
+    <span id="ai" class="ai busy">AI 확인 중</span>
     <button id="authBtn">로그인</button>
   </div>
 </header>
@@ -855,33 +870,66 @@ theme.onclick = () => {
   }, 420);
 };
 
-/* ===== AI 연결 (실제 ARCE 기능에서 사용) ===== */
+/* ===== AI 연결 상태 (실시간) ===== */
 const aiEl = document.getElementById('ai');
-const setAiStatus = online => {
-  aiEl.textContent = 'AI ' + (online ? 'ONLINE' : 'OFFLINE');
-  aiEl.classList.toggle('online', online);
+const AI_TEXT = {
+  checking: 'AI 확인 중',
+  busy: 'AI 응답 중',
+  online: 'AI 연결됨',
+  offline: 'AI 연결 안됨',
+};
+const setAiStatus = state => {
+  aiEl.textContent = AI_TEXT[state];
+  aiEl.classList.remove('online', 'offline', 'busy');
+  if (state !== 'checking') aiEl.classList.add(state);
+  else aiEl.classList.add('busy');
 };
 
+/* 페이지 로드 시 서버의 키 설정 여부 확인 */
+const checkAiOnLoad = async () => {
+  setAiStatus('checking');
+  try {
+    const res = await fetch('/api/gemini', { method: 'GET' });
+    const data = await res.json();
+    setAiStatus(res.ok && data.configured ? 'online' : 'offline');
+  } catch {
+    setAiStatus('offline');
+  }
+};
+
+/* 실제 ARCE 기능에서 사용하는 AI 호출 함수 */
 window.ARCE_AI = async function (prompt, task = 'general') {
-  const res = await fetch('/api/gemini', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt, task }),
-  });
+  setAiStatus('busy');
+  let res;
+  try {
+    res = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, task }),
+    });
+  } catch {
+    setAiStatus('offline');
+    throw new Error('네트워크 연결을 확인해 주세요.');
+  }
+
   let data;
   try {
     data = await res.json();
   } catch {
-    setAiStatus(false);
+    setAiStatus('offline');
     throw new Error(`서버 응답 오류 (HTTP ${res.status})`);
   }
+
   if (!res.ok || !data.success) {
-    setAiStatus(false);
+    setAiStatus('offline');
     throw new Error(data.error || 'AI 연결에 실패했습니다.');
   }
-  setAiStatus(true);
+
+  setAiStatus('online');
   return data.answer;
 };
+
+checkAiOnLoad();
 </script>
 </body>
 </html>
