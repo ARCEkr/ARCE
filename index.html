@@ -506,10 +506,7 @@
     <li><button data-m="create">시험 생성</button></li>
     <li><button data-m="scope">시험 범위 분석</button></li>
     <li><button data-m="study">학습 및 실력 향상</button></li>
-    <li><button data-m="record">나의 시험 기록</button></li>
     <li><button data-m="perf">성적 및 분석</button></li>
-    <li><button data-m="settings">설정</button></li>
-    <li><button data-m="support">고객 지원</button></li>
   </ul>
 </nav>
 <div id="scrim"></div>
@@ -732,9 +729,10 @@ const atmo = $('atmo');
 const svc = $('svc');
 const aiEl = $('ai');
 
-const ROOT_R = 330;                      // 1차 노드 반지름
+/* 배치 설정 (겹침 방지: 가로 반지름을 넓히고 1차 노드 폭을 줄임) */
+const ROOT_RX = 360, ROOT_RY = 330;      // 1차 노드 타원 반지름
 const CHILD_RX = 360, CHILD_RY = 290;    // 하위 노드 타원 반지름
-const ROOT_SIZE = { w: 300, h: 84 };
+const ROOT_SIZE = { w: 270, h: 84 };
 const NODE_SIZE = { w: 240, h: 70 };
 const SMALL_SIZE = { w: 150, h: 52 };
 
@@ -746,8 +744,8 @@ let path = [];                           // 현재 열려 있는 노드 경로
 
 const ringPos = (i, n, isRoot) => {
   const a = (-90 + i * 360 / n) * Math.PI / 180;
-  const rx = isRoot ? ROOT_R : CHILD_RX;
-  const ry = isRoot ? ROOT_R : CHILD_RY;
+  const rx = isRoot ? ROOT_RX : CHILD_RX;
+  const ry = isRoot ? ROOT_RY : CHILD_RY;
   return { x: Math.round(rx * Math.cos(a)), y: Math.round(ry * Math.sin(a)) };
 };
 
