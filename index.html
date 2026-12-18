@@ -1,222 +1,608 @@
 <!DOCTYPE html>
 <html lang="ko" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ARCE — 학습의 본질을 꿰뚫다</title>
-  <!-- Pretendard & Inter 폰트 로드 -->
-  <link rel="stylesheet" as="style" crossorigin href="https://jsdelivr.net" />
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard Variable', 'Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            apple: {
-              bg: '#FFFFFF',
-              gray: '#F5F5F7',
-              black: '#000000',
-              darkText: '#1D1D1F',
-              mutedText: '#6E6E73',
-              darkMuted: '#A1A1A6',
-              blue: '#0071E3',
-              blueHover: '#0077ED',
-            }
-          },
-          letterSpacing: {
-            tightest: '-0.03em',
-            tighter: '-0.025em',
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ARCE — 사고의 궤도를 펼치다</title>
+<link rel="stylesheet" as="style" crossorigin href="https://jsdelivr.net" />
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          mono: ['Red Hat Mono', 'monospace'],
+        },
+        colors: {
+          apple: {
+            white: '#FFFFFF',
+            gray: '#F5F5F7',
+            black: '#000000',
+            dark: '#1D1D1F',
+            muted: '#6E6E73',
+            darkMuted: '#A1A1A6',
+            blue: '#0071E3',
+            blueHover: '#0077ED',
           }
         }
       }
     }
-  </script>
-  <style>
-    body {
-      font-family: 'Pretendard Variable', 'Pretendard', 'Inter', -apple-system, sans-serif;
-      color: #1D1D1F;
-      background-color: #FFFFFF;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { background: #FFFFFF; color: #1D1D1F; overflow-x: hidden; margin: 0; }
 
-    /* 스크롤 연동 애니메이션 (Scrollytelling) */
-    .reveal {
-      opacity: 0;
-      transform: translateY(36px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .delay-100 { transition-delay: 0.1s; }
-    .delay-200 { transition-delay: 0.2s; }
-    .delay-300 { transition-delay: 0.3s; }
+  /* 메탈릭 그라데이션 타이포그래피 */
+  .metallic-light {
+    background: linear-gradient(180deg, #1D1D1F 0%, #434344 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .metallic-dark {
+    background: linear-gradient(180deg, #FFFFFF 0%, #86868B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-    /* 기존 ARCE 로고의 우아한 궤도 회전 모션 계승 */
-    @keyframes spinSlow {
-      to { transform: rotateY(-360deg); }
-    }
-    @keyframes flowOrbit {
-      to { stroke-dashoffset: -100; }
-    }
-    .arce-spin-a {
-      transform-origin: center;
-      animation: spinSlow 8s linear infinite;
-    }
-    .arce-spin-o {
-      transform-origin: center;
-      animation: spinSlow 12s linear infinite reverse;
-    }
-    .arce-flow {
-      stroke-dasharray: 18 82;
-      animation: flowOrbit 5s linear infinite;
-    }
+  /* 0.1초 시차 시네마틱 오프닝 모션 */
+  @keyframes heroEnter {
+    0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .hero-seq-1 { opacity: 0; animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; }
+  .hero-seq-2 { opacity: 0; animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+  .hero-seq-3 { opacity: 0; animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards; }
+  .hero-seq-4 { opacity: 0; animation: heroEnter 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; }
 
-    /* 모달 애니메이션 */
-    .modal-backdrop {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .modal-backdrop.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-card {
-      transform: scale(0.96) translateY(10px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .modal-backdrop.active .modal-card {
-      transform: scale(1) translateY(0);
-    }
-  </style>
+  /* 스크롤 리빌 애니메이션 */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ARCE 코어 궤도 회전 애니메이션 */
+  @keyframes spinA { to { transform: rotateY(-360deg); } }
+  @keyframes spinO { to { transform: rotateY(-360deg); } }
+  @keyframes flow { to { stroke-dashoffset: -100; } }
+  .spin-a { transform-origin: center; animation: spinA 6s linear infinite; }
+  .spin-o { transform-origin: center; animation: spinO 9s linear infinite reverse; }
+  .flow-orbit { stroke-dasharray: 16 84; animation: flow 5s linear infinite; }
+
+  /* 메인 인터랙티브 마인드맵 노드 스타일 */
+  .mm-branch .mm-line {
+    fill: none;
+    stroke: rgba(29, 29, 31, 0.16);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease;
+  }
+  .mm-branch.active .mm-line { stroke-dashoffset: 0; }
+  .mm-branch .mm-node {
+    opacity: 0;
+    transform: scale(0.75);
+    transform-box: fill-box;
+    transform-origin: center;
+    cursor: pointer;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mm-branch.active .mm-node { opacity: 1; transform: scale(1); }
+  .mm-node rect {
+    fill: rgba(255, 255, 255, 0.92);
+    stroke: rgba(29, 29, 31, 0.12);
+    stroke-width: 1.2;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.06));
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .mm-node:hover rect {
+    fill: #FFFFFF;
+    stroke: #0071E3;
+    stroke-width: 1.8;
+    filter: drop-shadow(0 12px 28px rgba(0, 113, 227, 0.18));
+  }
+  .mm-node text {
+    fill: #1D1D1F;
+    font-family: 'Pretendard', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+  }
+  .mm-node:hover text { fill: #0071E3; }
+
+  /* 벤토 카드 & 모달 */
+  .bento-card { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .bento-card:hover { transform: scale(1.02); }
+  .modal-bg { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .modal-bg.open { opacity: 1; pointer-events: auto; }
+  .modal-box { transform: scale(0.95) translateY(8px); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .modal-bg.open .modal-box { transform: scale(1) translateY(0); }
+</style>
 </head>
 <body class="selection:bg-[#0071E3] selection:text-white">
 
-  <!-- 1. GNB (높이 48px, 반투명 유리 질감, 1px 하단 경계선) -->
-  <header class="sticky top-0 z-50 h-[48px] w-full bg-white/80 backdrop-blur-xl border-b border-black/[0.08] transition-colors">
-    <div class="max-w-[1024px] mx-auto h-full px-5 flex items-center justify-between text-[12px] tracking-tight">
-      <a href="#" class="font-bold text-[15px] tracking-wider text-[#1D1D1F] flex items-center gap-2">
-        ARCE
-      </a>
-      
-      <nav class="hidden md:flex items-center gap-8 text-[#1D1D1F]/80 font-normal">
-        <a href="#analysis" class="hover:text-[#1D1D1F] transition-colors">범위 분석</a>
-        <a href="#engine" class="hover:text-[#1D1D1F] transition-colors">시험 생성</a>
-        <a href="#diagnosis" class="hover:text-[#1D1D1F] transition-colors">취약점 진단</a>
-        <a href="#growth" class="hover:text-[#1D1D1F] transition-colors">학습 실천</a>
+  <!-- 초슬림 투명 GNB -->
+  <header class="fixed top-0 inset-x-0 z-50 h-[44px] bg-white/75 backdrop-blur-xl border-b border-black/[0.06]">
+    <div class="max-w-[1080px] mx-auto h-full px-6 flex items-center justify-between text-[12px]">
+      <a href="#" onclick="resetMindmap(event)" class="font-extrabold text-[15px] tracking-wider text-[#1D1D1F]">ARCE</a>
+      <nav class="hidden md:flex items-center gap-8 text-[#1D1D1F]/70 font-medium">
+        <a href="#hero-mindmap" class="hover:text-[#1D1D1F] transition-colors">마인드맵</a>
+        <a href="#dark-insight" class="hover:text-[#1D1D1F] transition-colors">초정밀 진단</a>
+        <a href="#bento-specs" class="hover:text-[#1D1D1F] transition-colors">핵심 엔진</a>
       </nav>
-
       <div class="flex items-center gap-4">
-        <button onclick="openAuth('login')" class="text-[#1D1D1F]/80 hover:text-[#1D1D1F] transition-colors">
-          로그인
-        </button>
-        <button onclick="openAuth('signup')" class="bg-[#0071E3] hover:bg-[#0077ED] text-white px-3.5 py-1 rounded-full font-medium transition-colors">
-          시작하기
-        </button>
+        <button onclick="openAuth('login')" class="text-[#1D1D1F]/75 hover:text-[#1D1D1F] font-medium transition-colors">로그인</button>
+        <button onclick="openAuth('signup')" class="bg-[#0071E3] hover:bg-[#0077ED] text-white px-3 py-1 rounded-full font-medium transition-colors">시작하기</button>
       </div>
     </div>
   </header>
 
-  <!-- 2. HERO SECTION (순백색 #FFFFFF, One message, one screen) -->
-  <section class="min-h-[calc(100vh-48px)] bg-[#FFFFFF] flex flex-col items-center justify-center px-6 py-24 text-center relative overflow-hidden">
-    <div class="max-w-[980px] mx-auto flex flex-col items-center">
-      <p class="reveal text-[#6E6E73] text-[17px] md:text-[21px] font-medium tracking-tight mb-3">
-        ARCE Precision AI
-      </p>
-      <h1 class="reveal delay-100 text-[#1D1D1F] text-[48px] sm:text-[64px] md:text-[80px] font-bold tracking-tighter leading-[1.08] mb-6">
-        학습의 본질을 꿰뚫다.
-      </h1>
-      <p class="reveal delay-200 text-[#6E6E73] text-[19px] md:text-[24px] font-normal tracking-tight max-w-[600px] leading-[1.4] mb-9">
-        범위 분석부터 실전 모의고사, 초정밀 취약점 진단까지.<br class="hidden sm:block">
-        오직 당신만을 위해 설계된 AI 학업 인텔리전스.
-      </p>
+  <!-- 1. HERO SECTION (100vh 황금비율 + 메탈릭 타이포 + Edge-to-Edge 마인드맵) -->
+  <section id="hero-mindmap" class="relative min-h-screen w-full pt-[60px] pb-6 flex flex-col items-center justify-between overflow-hidden bg-[#FFFFFF]">
+    <!-- 스튜디오 오로라 조명 -->
+    <div class="pointer-events-none absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[920px] h-[620px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,113,227,0.13)_0%,rgba(137,206,255,0.06)_45%,transparent_72%)] blur-2xl"></div>
 
-      <!-- CTA 버튼 (완전한 알약 형태 & 화살표 텍스트 링크) -->
-      <div class="reveal delay-300 flex flex-wrap items-center justify-center gap-5 mb-16">
-        <button onclick="openAuth('signup')" class="bg-[#0071E3] hover:bg-[#0077ED] text-white text-[17px] font-medium px-7 py-3.5 rounded-full transition-all duration-300">
-          무료로 시작하기
+    <!-- 상단 텍스트 & CTA -->
+    <div class="relative z-20 max-w-[980px] mx-auto px-6 pt-5 sm:pt-8 text-center flex flex-col items-center">
+      <h1 class="hero-seq-1 metallic-light text-[44px] sm:text-[66px] md:text-[82px] font-extrabold tracking-[-0.03em] leading-[1.06] mb-3.5">
+        사고의 궤도를 펼치다.
+      </h1>
+      <p class="hero-seq-2 text-[#6E6E73] text-[16px] sm:text-[20px] md:text-[22px] font-medium tracking-tight max-w-[640px] leading-[1.4] mb-6">
+        시험 범위 분석부터 취약점 진단까지, 하나의 마인드맵으로 완성되는 AI 학습 지능.
+      </p>
+      <div class="hero-seq-3 flex items-center justify-center gap-5">
+        <button onclick="openAuth('signup')" class="bg-[#0071E3] hover:bg-[#0077ED] text-white text-[15px] sm:text-[17px] font-medium px-7 py-3 rounded-full shadow-lg shadow-[#0071E3]/20 transition-all duration-300">
+          지금 시작하기
         </button>
-        <a href="#analysis" class="text-[#0071E3] hover:underline text-[17px] font-medium inline-flex items-center gap-1 group">
-          더 알아보기
-          <span class="transition-transform duration-300 group-hover:translate-x-1">&rsaquo;</span>
+        <a href="#dark-insight" class="text-[#0071E3] hover:underline text-[15px] sm:text-[17px] font-medium inline-flex items-center gap-1 group">
+          더 알아보기 <span class="transition-transform duration-300 group-hover:translate-x-1">&rsaquo;</span>
         </a>
       </div>
+    </div>
 
-      <!-- 압도적인 비주얼 영역 (기존 ARCE 궤도 심볼을 미니멀 아트 오브제로 재해석) -->
-      <div class="reveal delay-300 w-full max-w-[680px] aspect-[16/9] rounded-[32px] bg-[#F5F5F7] flex items-center justify-center relative overflow-hidden shadow-sm">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(0,113,227,0.08),transparent_70%)]"></div>
-        <svg class="w-[260px] h-[260px] md:w-[320px] md:h-[320px]" viewBox="-300 -300 600 600">
-          <!-- 외곽 궤도 -->
-          <circle r="220" fill="none" stroke="#1D1D1F" stroke-opacity="0.08" stroke-width="1.5" />
-          <circle r="150" fill="none" stroke="#1D1D1F" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 6" />
-          <!-- 회전하는 A 심볼 -->
-          <g class="arce-spin-a">
-            <path d="M-85 55 L0 -45 L85 65" fill="none" stroke="#0071E3" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M-20 36 H20 L0 10 Z" fill="#0071E3" />
+    <!-- 메인 비주얼: 풀 블리드 인터랙티브 마인드맵 -->
+    <div class="hero-seq-4 relative z-10 w-full flex-1 flex flex-col items-center justify-center min-h-[420px] sm:min-h-[490px] max-w-[1440px] mx-auto -mt-2">
+      <div id="mm-controls" class="hidden absolute top-2 left-1/2 -translate-x-1/2 z-30 items-center gap-3 bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full border border-black/[0.08] shadow-sm">
+        <button onclick="stepBackMindmap()" class="text-[#0071E3] text-[13px] font-semibold hover:underline flex items-center gap-1">&lsaquo; 이전 단계</button>
+        <span class="text-black/20">|</span>
+        <span id="mm-breadcrumb" class="font-mono text-[12px] font-semibold text-[#1D1D1F]">ROOT</span>
+      </div>
+
+      <svg id="hero-svg" class="w-full h-[50vh] sm:h-[56vh] min-h-[400px] max-h-[640px] overflow-visible select-none" viewBox="-640 -330 1280 660">
+        <g opacity="0.55">
+          <circle r="150" fill="none" stroke="#1D1D1F" stroke-opacity="0.06" stroke-width="1.5" stroke-dasharray="4 6" />
+          <circle r="285" fill="none" stroke="#1D1D1F" stroke-opacity="0.05" stroke-width="1" />
+          <circle r="430" fill="none" stroke="#0071E3" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="2 8" />
+        </g>
+
+        <g id="mm-layer"></g>
+
+        <!-- 중앙 ARCE 회전 궤도 코어 -->
+        <g id="arce-core" onclick="resetMindmap(event)" class="cursor-pointer" style="perspective: 1000px;">
+          <defs>
+            <radialGradient id="coreGlow">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+              <stop offset="70%" stop-color="#F5F5F7" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle r="110" fill="url(#coreGlow)" />
+          <g class="spin-a">
+            <g transform="scale(0.45)">
+              <path d="M-120 80L0-55L120 92" fill="none" stroke="#0071E3" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M-26 52H26L0 18Z" fill="#0071E3" />
+            </g>
           </g>
-          <!-- 회전하는 O 링 -->
-          <g class="arce-spin-o">
-            <circle r="105" fill="none" stroke="#1D1D1F" stroke-width="14" stroke-opacity="0.85" />
+          <g class="spin-o">
+            <circle r="58" fill="none" stroke="#1D1D1F" stroke-width="10" stroke-opacity="0.88" />
           </g>
-          <!-- 빛이 흐르는 궤도 -->
           <g transform="rotate(-26.4)">
-            <path d="M-200 0 A200 22 0 1 0 200 0 A200 22 0 1 0 -200 0 Z" pathLength="100" fill="none" stroke="#1D1D1F" stroke-opacity="0.15" stroke-width="2.5" />
-            <path class="arce-flow" d="M-200 0 A200 22 0 1 0 200 0 A200 22 0 1 0 -200 0 Z" pathLength="100" fill="none" stroke="#0071E3" stroke-width="4" stroke-linecap="round" />
-          </g>
-        </svg>
+  <!-- 2. DARK MODE SECTION (깊은 블랙 #000000, 메탈릭 타이포 & 6단계 난이도 인터랙션) -->
+  <section id="dark-insight" class="min-h-screen bg-[#000000] text-[#F5F5F7] flex flex-col items-center justify-center px-6 py-32 text-center relative overflow-hidden">
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[420px] bg-[#0071E3]/15 rounded-full blur-[130px]"></div>
+
+    <div class="relative z-10 max-w-[980px] mx-auto flex flex-col items-center">
+      <span class="reveal text-[#0071E3] text-[15px] md:text-[17px] font-semibold tracking-tight mb-3">
+        초정밀 취약점 진단
+      </span>
+      <h2 class="reveal metallic-dark text-[44px] sm:text-[62px] md:text-[74px] font-bold tracking-[-0.025em] leading-[1.1] mb-6">
+        보이지 않던 빈틈까지.
+      </h2>
+      <p class="reveal text-[#A1A1A6] text-[18px] md:text-[22px] max-w-[620px] leading-[1.45] mb-16">
+        단순 채점을 넘어 논리·분석·창의적 사고력과 의사결정 능력까지.<br class="hidden sm:block">
+        6단계 난이도 스펙트럼으로 당신의 사고 구조를 완벽히 해부합니다.
+      </p>
+
+      <!-- 인터랙티브 난이도 & 사고력 진단 쇼케이스 -->
+      <div class="reveal w-full max-w-[880px] rounded-[32px] bg-[#111113] p-8 md:p-12 text-left shadow-2xl">
+        <div class="flex flex-wrap gap-2 mb-10">
+          <button data-d="FDN" class="d-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 text-[#A1A1A6] hover:text-white transition-colors">FDN</button>
+          <button data-d="STD" class="d-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 text-[#A1A1A6] hover:text-white transition-colors">STD</button>
+          <button data-d="ADV" class="d-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-[#0071E3] text-white transition-colors">ADV</button>
+          <button data-d="MSTR" class="d-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 text-[#A1A1A6] hover:text-white transition-colors">MSTR</button>
+          <button data-d="GM" class="d-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 text-[#A1A1A6] hover:text-white transition-colors">GM</button>
+          <button data-d="IMP" class="d-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 text-[#A1A1A6] hover:text-white transition-colors">IMP</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div id="d-code" class="font-mono text-[#0071E3] text-[13px] font-semibold mb-2">ADVANCED · 10~30문항</div>
+            <h3 id="d-title" class="text-[28px] md:text-[34px] font-bold text-white tracking-tight mb-3">심화 응용 스펙트럼</h3>
+            <p id="d-desc" class="text-[#A1A1A6] text-[15px] leading-relaxed">
+              복합 개념의 연결과 고차원적 추론 능력을 검증하여 상위권 도약을 이끄는 정밀 트랙입니다.
+            </p>
+          </div>
+          <div class="space-y-5 bg-black/50 p-6 rounded-2xl">
+            <div>
+              <div class="flex justify-between text-[13px] mb-2">
+                <span class="text-[#F5F5F7]">논리적 문제 해결력</span>
+                <span id="d-s1" class="text-[#0071E3] font-semibold">94%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="d-b1" class="h-full bg-[#0071E3] rounded-full transition-all duration-500" style="width:94%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[13px] mb-2">
+                <span class="text-[#F5F5F7]">오답 원인 정밀도</span>
+                <span id="d-s2" class="text-white font-semibold">98%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="d-b2" class="h-full bg-white rounded-full transition-all duration-500" style="width:98%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. DARK MODE SECTION (깊은 블랙 #000000, 강렬한 대비와 집중) -->
-  <section id="analysis" class="min-h-screen bg-[#000000] text-[#F5F5F7] flex flex-col items-center justify-center px-6 py-32 text-center">
-    <div class="max-w-[980px] mx-auto flex flex-col items-center">
-      <span class="reveal text-[#0071E3] text-[15px] md:text-[17px] font-semibold tracking-tight mb-4">
-        초정밀 시험 범위 분석
-      </span>
-      <h2 class="reveal delay-100 text-[44px] sm:text-[60px] md:text-[72px] font-bold tracking-tighter leading-[1.1] mb-6">
-        출제의 맥을 짚다.
-      </h2>
-      <p class="reveal delay-200 text-[#A1A1A6] text-[19px] md:text-[23px] font-normal tracking-tight max-w-[620px] leading-[1.45] mb-16">
-        교재 파일 업로드부터 단원 선택까지.<br class="hidden sm:block">
-        방대한 시험 범위 속 핵심 개념과 출제 빈도를 단 몇 초 만에 구조화합니다.
-      </p>
+  <!-- 3. BENTO GRID SECTION (연한 회색 #F5F5F7, 둥근 모서리 & 미세한 배경 대비) -->
+  <section id="bento-specs" class="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] px-6 py-32">
+    <div class="max-w-[1024px] mx-auto">
+      <div class="text-center mb-20">
+        <h2 class="reveal metallic-light text-[42px] sm:text-[58px] md:text-[68px] font-bold tracking-[-0.025em] leading-[1.1] mb-4">
+          모든 학습의 완벽한 통합.
+        </h2>
+        <p class="reveal text-[#6E6E73] text-[18px] md:text-[21px]">
+          7가지 지능형 모듈이 유기적으로 연결됩니다.
+        </p>
+      </div>
 
-      <!-- 다크 모드 비주얼 쇼케이스 (고화질 스튜디오 톤 & 미니멀 데이터 인터페이스) -->
-      <div class="reveal delay-300 w-full max-w-[880px] rounded-[32px] bg-[#111113] p-8 md:p-14 text-left relative overflow-hidden">
-        <div class="absolute -top-32 -right-32 w-[400px] h-[400px] bg-[#0071E3]/20 rounded-full blur-[100px] pointer-events-none"></div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2 space-y-6">
-            <div class="space-y-2">
-              <div class="text-[#A1A1A6] text-[13px] font-medium">핵심 개념 추출률</div>
-              <div class="text-[40px] md:text-[52px] font-bold tracking-tight text-white leading-none">
-                99.4<span class="text-[#0071E3] text-[28px]">%</span>
-              </div>
-            </div>
-            <p class="text-[#A1A1A6] text-[15px] leading-relaxed">
-              직접 입력, PDF 파일 업로드, 단원별 트리 선택을 모두 지원합니다. AI가 단원별 중요도와 출제 예상 포인트를 즉시 분류합니다.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 카드 1: 와이드 2열 -->
+        <div class="reveal bento-card md:col-span-2 bg-[#FFFFFF] rounded-3xl p-8 md:p-11 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[#0071E3] text-[13px] font-semibold">시험 범위 분석</span>
+            <h3 class="text-[28px] md:text-[34px] font-bold tracking-tight mt-2 mb-3">출제 빈도를 꿰뚫는 구조화.</h3>
+            <p class="text-[#6E6E73] text-[16px] leading-relaxed max-w-[500px]">
+              직접 입력, 파일 업로드, 단원 선택만으로 핵심 개념을 자동 추출하고 단원별 중요도와 출제 예상을 즉시 계산합니다.
             </p>
-            <div class="pt-2 flex flex-wrap gap-3 text-[13px] text-[#F5F5F7]/90">
-              <span class="px-4 py-2 rounded-full bg-white/[0.06]">핵심 개념 정리</span>
-              <span class="px-4 py-2 rounded-full bg-white/[0.06]">출제 빈도 분석</span>
-              <span class="px-4 py-2 rounded-full bg-white/[0.06]">출제 예상 리포트</span>
-            </div>
           </div>
+          <div class="mt-8 flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-full bg-[#F5F5F7] text-[13px] font-medium">핵심 개념 정리</span>
+            <span class="px-4 py-2 rounded-full bg-[#F5F5F7] text-[13px] font-medium">단원별 중요도</span>
+            <span class="px-4 py-2 rounded-full bg-[#F5F5F7] text-[13px] font-medium">출제 예상 분석</span>
+          </div>
+        </div>
 
-          <!-- 우측 미니멀 인포그래픽 바 -->
-          <div class="bg-black/60 rounded-2xl p-6 space-y-5">
-            <div>
-              <div class="flex justify-between text-[13px] mb-2">
-                <span class="text-[#F5F5F7]">01. 미적분 핵심 원리</span>
-                <span class="text-[#0071E3] font-semibold">출제 유력</span>
-              </div>
-              <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <!-- 카드 2: 1열 -->
+        <div class="reveal bento-card bg-[#FFFFFF] rounded-3xl p-8 md:p-10 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[#0071E3] text-[13px] font-semibold">맞춤형 시험 생성</span>
+            <h3 class="text-[26px] md:text-[30px] font-bold tracking-tight mt-2 mb-3">25개 영역, 실전 그대로.</h3>
+            <p class="text-[#6E6E73] text-[15px] leading-relaxed">
+              실전 모의고사부터 단원별·약점 보완 시험까지 나만의 문항 세트를 설계합니다.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-black/[0.05] flex items-center justify-between">
+            <span class="text-[13px] text-[#6E6E73]">문항 구성</span>
+            <span class="font-mono font-bold text-[18px] text-[#1D1D1F]">1–30문항</span>
+          </div>
+        </div>
+
+        <!-- 카드 3: 1열 -->
+        <div class="reveal bento-card bg-[#FFFFFF] rounded-3xl p-8 md:p-10 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[#0071E3] text-[13px] font-semibold">응시 및 자동 채점</span>
+            <h3 class="text-[26px] md:text-[30px] font-bold tracking-tight mt-2 mb-3">제출 즉시 완성되는 해설.</h3>
+            <p class="text-[#6E6E73] text-[15px] leading-relaxed">
+              답안 제출과 동시에 자동 채점, 합격 판정, 문항별 심층 해설이 제공됩니다.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-black/[0.05] flex items-center justify-between">
+            <span class="text-[13px] text-[#6E6E73]">채점 속도</span>
+            <span class="font-mono font-bold text-[18px] text-[#0071E3]">0.2초</span>
+          </div>
+        </div>
+
+        <!-- 카드 4: 와이드 2열 다크 카드 -->
+        <div class="reveal bento-card md:col-span-2 bg-[#1D1D1F] text-[#F5F5F7] rounded-3xl p-8 md:p-11 shadow-sm flex flex-col justify-between relative overflow-hidden">
+          <div class="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 bg-[#0071E3]/25 rounded-full blur-3xl"></div>
+          <div class="relative z-10">
+            <span class="text-[#0071E3] text-[13px] font-semibold">학습 계획 및 AI 지원</span>
+            <h3 class="text-[28px] md:text-[34px] font-bold tracking-tight mt-2 mb-3">오늘의 과제부터 성적 추이까지.</h3>
+            <p class="text-[#A1A1A6] text-[16px] leading-relaxed max-w-[520px]">
+              예습과 오답 반복 복습 일정을 자동으로 관리하고, 막히는 개념은 언제든 AI 튜터에게 질문해 명확한 학습 방향을 제안받으세요.
+            </p>
+          </div>
+          <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-[14px]">
+            <span>목표 달성률 및 성장 리포트</span>
+            <button onclick="openAuth('signup')" class="text-[#0071E3] hover:underline font-medium">자세히 보기 &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 하단 CTA & 미니멀 푸터 -->
+  <section class="bg-[#FFFFFF] text-[#1D1D1F] px-6 py-32 text-center">
+    <div class="max-w-[720px] mx-auto reveal">
+      <h2 class="metallic-light text-[44px] sm:text-[60px] md:text-[72px] font-bold tracking-[-0.03em] leading-[1.08] mb-6">
+        지금, 한계를 넘어서다.
+      </h2>
+      <p class="text-[#6E6E73] text-[18px] md:text-[22px] mb-10">
+        ARCE와 함께 가장 명쾌한 학업의 기준을 경험하세요.
+      </p>
+      <div class="flex items-center justify-center gap-5">
+        <button onclick="openAuth('signup')" class="bg-[#0071E3] hover:bg-[#0077ED] text-white text-[17px] font-medium px-8 py-4 rounded-full transition-colors">
+          ARCE 시작하기
+        </button>
+        <button onclick="openAuth('login')" class="text-[#0071E3] hover:underline text-[17px] font-medium inline-flex items-center gap-1 group">
+          로그인 <span class="transition-transform group-hover:translate-x-1">&rsaquo;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#F5F5F7] text-[#6E6E73] text-[12px] px-6 py-10 border-t border-black/[0.06]">
+    <div class="max-w-[1024px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>Copyright &copy; 2026 ARCE Inc. 모든 권리 보유.</div>
+      <div class="flex items-center gap-6">
+        <a href="#hero-mindmap" class="hover:text-[#1D1D1F] transition-colors">마인드맵</a>
+        <a href="#dark-insight" class="hover:text-[#1D1D1F] transition-colors">취약점 진단</a>
+        <a href="#bento-specs" class="hover:text-[#1D1D1F] transition-colors">핵심 기능</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 마인드맵 최하위 노드 상세 모달 -->
+  <div id="nodeModal" class="modal-bg fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+<script>
+  /* 1. ARCE 마인드맵 전체 데이터 */
+  const DIFFICULTY_NODES = [
+    { name: 'FDN · 기초', detail: '10~30문항 기초 개념 다지기 트랙입니다.' },
+    { name: 'STD · 표준', detail: '10~30문항 표준 실전 유형 트랙입니다.' },
+    { name: 'ADV · 심화', detail: '10~30문항 심화 응용 트랙입니다.' },
+    { name: 'MSTR · 고난도', detail: '2~5문항 고차원 추론 집중 트랙입니다.' },
+    { name: 'GM · 최상위', detail: '1~3문항 최상위 변별력 트랙입니다.' },
+    { name: 'IMP · 극한', detail: '단 1문항으로 한계를 돌파하는 챌린지입니다.' },
+  ];
+
+  const TREE = [
+    { name: '시험 범위 분석', kids: [
+      { name: '시험 범위 입력', kids: [{ name: '직접 입력' }, { name: '파일 업로드' }, { name: '단원 선택' }] },
+      { name: '핵심 개념 정리', kids: [{ name: '개념 목록' }, { name: '개념 상세 설명' }] },
+      { name: '중요도 분석', kids: [{ name: '단원별 중요도' }, { name: '출제 빈도 분석' }] },
+      { name: '출제 예상 분석' },
+    ]},
+    { name: '시험 생성', kids: [
+      { name: '시험 종류 선택', kids: [{ name: '실전 모의고사' }, { name: '단원별 시험' }, { name: '약점 보완 시험' }] },
+      { name: '예상 문제 생성' },
+      { name: '난이도 선택', kids: DIFFICULTY_NODES },
+      { name: '개인별 시험 설정' },
+      { name: '25개 영역별 시험', detail: '25개 세부 영역 맞춤형 평가 모듈입니다.' },
+    ]},
+    { name: '시험 응시 및 채점', kids: [
+      { name: '시험 응시', kids: [{ name: '문항 풀이' }, { name: '답안 제출' }] },
+      { name: '채점 및 해설', kids: [{ name: '자동 채점' }, { name: '합격 판정' }, { name: '문항별 해설' }] },
+      { name: '시험 결과 저장' },
+    ]},
+    { name: '취약점 진단', kids: [
+      { name: '오답 분석', kids: [{ name: '오답 목록' }, { name: '오답 원인 분류' }] },
+      { name: '취약 개념 발견', kids: [{ name: '개념별 정답률' }, { name: '취약 단원 목록' }] },
+      { name: '사고력 및 문제 해결력', kids: [
+        { name: '논리적 사고' }, { name: '분석적 사고' }, { name: '문제 해결' }, { name: '창의적 사고' }, { name: '판단 및 의사결정' }
+      ]},
+      { name: '개선 방법 제공', kids: [{ name: '개념 보완' }, { name: '문제 유형 연습' }] },
+    ]},
+    { name: '학습 계획 및 실천', kids: [
+      { name: '학습 계획', kids: [{ name: '목표 설정' }, { name: '기간별 계획' }] },
+      { name: '오늘의 학습', kids: [{ name: '오늘의 목표' }, { name: '오늘의 과제' }] },
+      { name: '예습 · 복습', kids: [{ name: '예습 가이드' }, { name: '오답 복습' }, { name: '반복 학습' }] },
+      { name: '학습 진도 관리' },
+    ]},
+    { name: '성적 및 실력 분석', kids: [
+      { name: '성적 기록' },
+      { name: '성적 추이 및 성장 분석' },
+      { name: '목표 달성률' },
+    ]},
+    { name: 'AI 학습 지원', kids: [
+      { name: '개념 질문' }, { name: '해설 요청' }, { name: '학습 방향 제안' },
+    ]},
+  ];
+
+  /* 2. 첫 화면 인터랙티브 마인드맵 렌더링 */
+  const NS = 'http://www.w3.org/2000/svg';
+  const mmLayer = document.getElementById('mm-layer');
+  const mmControls = document.getElementById('mm-controls');
+  const mmBreadcrumb = document.getElementById('mm-breadcrumb');
+  let currentPath = [];
+
+  function createEl(tag, attrs, parent) {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    parent.appendChild(el);
+    return el;
+  }
+
+  function getActiveNodes() {
+    let list = TREE;
+    for (const name of currentPath) {
+      const found = list.find(item => item.name === name);
+      if (!found || !found.kids) return TREE;
+      list = found.kids;
+    }
+    return list;
+  }
+
+  function renderMindmap(initialDelay = 450) {
+    mmLayer.innerHTML = '';
+    const nodes = getActiveNodes();
+    const n = nodes.length;
+    const rx = 410;
+    const ry = 225;
+
+    if (currentPath.length > 0) {
+      mmControls.classList.remove('hidden');
+      mmControls.classList.add('flex');
+      mmBreadcrumb.textContent = currentPath.join(' › ');
+    } else {
+      mmControls.classList.add('hidden');
+      mmControls.classList.remove('flex');
+    }
+
+    nodes.forEach((node, i) => {
+      const angle = (-90 + (i * 360) / n) * (Math.PI / 180);
+      const x = Math.round(rx * Math.cos(angle));
+      const y = Math.round(ry * Math.sin(angle));
+      const dist = Math.hypot(x, y);
+      const ux = x / dist;
+      const uy = y / dist;
+
+      const boxW = Math.max(156, node.name.length * 15 + 44);
+      const boxH = 48;
+      const startR = 110;
+      const endR = dist - (boxW / 2) * Math.abs(ux) * 0.45 - 26;
+
+      const branch = createEl('g', { class: 'mm-branch' }, mmLayer);
+
+      createEl('path', {
+        class: 'mm-line',
+        pathLength: 1,
+        d: `M ${(ux * startR).toFixed(1)} ${(uy * startR).toFixed(1)} L ${(ux * endR).toFixed(1)} ${(uy * endR).toFixed(1)}`
+      }, branch);
+
+      const nodeG = createEl('g', {
+        class: 'mm-node',
+        transform: `translate(${x}, ${y})`
+      }, branch);
+
+      createEl('rect', {
+        x: -boxW / 2,
+        y: -boxH / 2,
+        width: boxW,
+        height: boxH,
+        rx: 24
+      }, nodeG);
+
+      const label = createEl('text', {
+        x: 0,
+        y: 5,
+        'text-anchor': 'middle'
+      }, nodeG);
+      label.textContent = node.name;
+
+      nodeG.addEventListener('click', () => {
+        if (node.kids && node.kids.length > 0) {
+          currentPath.push(node.name);
+          renderMindmap(50);
+        } else {
+          openNodeModal(node);
+        }
+      });
+
+      setTimeout(() => {
+        branch.classList.add('active');
+      }, initialDelay + i * 75);
+    });
+  }
+
+  function stepBackMindmap() {
+    if (currentPath.length > 0) {
+      currentPath.pop();
+      renderMindmap(50);
+    }
+  }
+
+  function resetMindmap(e) {
+    if (e) e.preventDefault();
+    currentPath = [];
+    renderMindmap(50);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderMindmap(550);
+  });
+
+  /* 3. 스크롤 리빌 & 난이도 스펙트럼 & 모달 제어 */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const DIFF_INFO = {
+    FDN:  { code: 'FOUNDATION · 10~30문항', title: '기초 개념 완성 트랙', desc: '핵심 원리를 명확히 이해하고 기본 문항을 흔들림 없이 풀어내는 입문 단계입니다.', s1: '84%', s2: '95%' },
+    STD:  { code: 'STANDARD · 10~30문항', title: '표준 실전 대비 트랙', desc: '교과 필수 유형과 대표 기출 변형을 균형 있게 훈련하는 표준 실전 단계입니다.', s1: '89%', s2: '96%' },
+    ADV:  { code: 'ADVANCED · 10~30문항', title: '심화 응용 스펙트럼', desc: '복합 개념의 연결과 고차원적 추론 능력을 검증하여 상위권 도약을 이끄는 정밀 트랙입니다.', s1: '94%', s2: '98%' },
+    MSTR: { code: 'MASTER · 2~5문항', title: '고난도 추론 집중 트랙', desc: '낯선 조건과 복합 사고를 요구하는 고난도 문항을 깊이 있게 해부합니다.', s1: '97%', s2: '99%' },
+    GM:   { code: 'GRAND MASTER · 1~3문항', title: '최상위 킬러 문항 트랙', desc: '최상위권 변별력을 가르는 결정적 문항의 사고 경로를 완벽히 체화합니다.', s1: '99%', s2: '99%' },
+    IMP:  { code: 'IMPOSSIBLE · 1문항', title: '한계 돌파 극한 챌린지', desc: '기존의 풀이 공식을 넘어 순수 논리력과 창의적 발상의 극한을 시험합니다.', s1: '100%', s2: '100%' },
+  };
+
+  document.querySelectorAll('.d-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.d-btn').forEach(b => {
+        b.className = 'd-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-white/10 text-[#A1A1A6] hover:text-white transition-colors';
+      });
+      btn.className = 'd-btn px-4 py-1.5 rounded-full text-[13px] font-mono font-semibold bg-[#0071E3] text-white transition-colors';
+      const info = DIFF_INFO[btn.dataset.d];
+      document.getElementById('d-code').textContent = info.code;
+      document.getElementById('d-title').textContent = info.title;
+      document.getElementById('d-desc').textContent = info.desc;
+      document.getElementById('d-s1').textContent = info.s1;
+      document.getElementById('d-b1').style.width = info.s1;
+      document.getElementById('d-s2').textContent = info.s2;
+      document.getElementById('d-b2').style.width = info.s2;
+    });
+  });
+
+  function openNodeModal(node) {
+    document.getElementById('nm-path').textContent = [...currentPath, node.name].join(' › ');
+    document.getElementById('nm-title').textContent = node.name;
+    document.getElementById('nm-desc').textContent = node.detail || `'${node.name}' 기능을 즉시 실행하고 개인화된 AI 분석 리포트를 생성합니다.`;
+    document.getElementById('nodeModal').classList.add('open');
+  }
+  function closeNodeModal() {
+    document.getElementById('nodeModal').classList.remove('open');
+  }
+
+  function openAuth(mode = 'login') {
+    switchAuth(mode);
+    document.getElementById('auth-msg').textContent = '';
+    document.getElementById('authModal').classList.add('open');
+  }
+  function closeAuth() {
+    document.getElementById('authModal').classList.remove('open');
+  }
+  function switchAuth(mode) {
+    const isLogin = mode === 'login';
+    document.getElementById('t-login').className = isLogin ? 'py-1.5 rounded-full bg-white text-[#1D1D1F] shadow-sm' : 'py-1.5 rounded-full text-[#6E6E73]';
+    document.getElementById('t-signup').className = !isLogin ? 'py-1.5 rounded-full bg-white text-[#1D1D1F] shadow-sm' : 'py-1.5 rounded-full text-[#6E6E73]';
+    document.getElementById('auth-btn').textContent = isLogin ? '로그인' : '계정 생성';
+  }
+  function submitAuth(e) {
+    e.preventDefault();
+    document.getElementById('auth-msg').textContent = 'ARCE 인텔리전스 엔진에 연결되었습니다.';
+    setTimeout(closeAuth, 1000);
+  }
+</script>
+</body>
+</html>
