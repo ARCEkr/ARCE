@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.ARCE_API_KEY;
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   if (!apiKey) {
     return res.status(500).json({ success: false, error: '서버에 GEMINI_API_KEY가 설정되지 않았습니다.' });
   }
