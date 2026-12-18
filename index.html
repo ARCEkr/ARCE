@@ -19,7 +19,6 @@
     --on-primary: #002A76;
     --accent: #89CEFF;
     --border: rgba(195, 198, 214, 0.18);
-    --border-strong: rgba(179, 197, 255, 0.45);
     --node-fill: #131B2E;
     --node-stroke: rgba(179, 197, 255, 0.55);
     --line-stroke: rgba(141, 144, 160, 0.45);
@@ -44,7 +43,6 @@
     --on-primary: #FFFFFF;
     --accent: #006591;
     --border: #C3C6D6;
-    --border-strong: #0041AC;
     --node-fill: #FFFFFF;
     --node-stroke: #0041AC;
     --line-stroke: #C3C6D6;
@@ -155,9 +153,12 @@
     font-family: 'Red Hat Mono', monospace;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.06em;
     color: var(--fg-muted);
     white-space: nowrap;
+    max-width: 44vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   @media (min-width: 640px) { #svc { display: block; } }
 
@@ -175,7 +176,6 @@
 
   /* AI 상태 표시 */
   .ai {
-    font-family: 'Noto Sans KR', sans-serif;
     font-size: 11px;
     font-weight: 600;
     padding: 5px 10px;
@@ -219,12 +219,13 @@
     transform: translate(-50%, -50%);
     z-index: 1;
   }
-  .layer, #logo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .layer, #logo, #map { position: absolute; inset: 0; width: 100%; height: 100%; }
   #logo {
     perspective: 1200px;
     opacity: 0;
     transform: translateY(-6.75%) scale(1.35);
     transition: opacity 0.35s ease-out, transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+    pointer-events: none;
   }
   #logo.show { opacity: 1; }
   #logo.shrink { transform: translateY(0) scale(0.7); }
@@ -241,9 +242,11 @@
   @keyframes flow { to { stroke-dashoffset: -100; } }
   .live .A, .live .O, .live .flow { animation-play-state: running; }
 
+  /* 가이드 원 */
+  #guide { transition: opacity 0.4s ease; }
+
   /* 마인드맵 노드 & 선 */
   .br { transition: opacity 0.5s ease; }
-  .br.dim { opacity: 0; pointer-events: none; }
   .br .ln {
     fill: none;
     stroke: var(--line-stroke);
@@ -263,17 +266,17 @@
     transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .br.pop .nd { opacity: 1; transform: scale(1); }
-  #map rect {
+  .nd rect {
     fill: var(--node-fill);
     stroke: var(--node-stroke);
     stroke-width: 2;
     transition: fill 0.15s ease, stroke 0.15s ease;
   }
-  #map .nd:hover rect {
+  .nd:hover rect {
     stroke: var(--accent);
     fill: var(--surface-elevated);
   }
-  #map text {
+  .nd text {
     fill: var(--fg);
     font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
     font-weight: 600;
@@ -281,9 +284,6 @@
     letter-spacing: -0.01em;
     pointer-events: none;
   }
-  #world { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease; }
-  #world .ln { transition: opacity 0.4s ease; }
-  #map.exp #world .ln { opacity: 0; }
   .busy .nd { pointer-events: none; }
 
   /* 뒤로가기 & 테마 버튼 */
@@ -369,32 +369,6 @@
     font-size: 16px;
     cursor: pointer;
   }
-  #plist {
-    list-style: none;
-    margin: 24px 0 0;
-    padding: 0;
-    width: 100%;
-    max-width: 440px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  #plist button {
-    width: 100%;
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--fg);
-    font: 600 15px 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-  }
-  #plist button:hover {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
-  }
   #detail {
     margin-top: 28px;
     width: 100%;
@@ -405,7 +379,7 @@
     border: 1px solid var(--border);
   }
   #detail h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
-  #detail p { color: var(--fg-muted); font-size: 14px; margin: 0; }
+  #detail p { color: var(--fg-muted); font-size: 14px; margin: 0; line-height: 1.6; }
 
   /* 사이드 메뉴 */
   #side {
@@ -502,25 +476,6 @@
   .modal .tabs button.on { background: var(--surface); color: var(--fg); border: 1px solid var(--border); }
   .modal #authMsg { margin: 0; font-size: 12px; color: var(--fg-muted); min-height: 1.2em; }
 
-  #toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    transform: translateX(-50%);
-    z-index: 50;
-    background: var(--surface-elevated);
-    border: 1px solid var(--border);
-    color: var(--fg);
-    padding: 10px 18px;
-    border-radius: 9999px;
-    font: 500 13px 'Noto Sans KR', sans-serif;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  #toast.on { opacity: 1; }
-
   #wipe { position: fixed; inset: 0; z-index: 30; pointer-events: none; transform: translateX(-100%); }
   #wipe.go { animation: wipe 0.85s ease-in-out forwards; }
   @keyframes wipe {
@@ -573,14 +528,15 @@
   </div>
 </div>
 
-<div id="toast"></div>
 <div id="atmo"><i></i><i></i></div>
 <div id="dust"></div>
 
 <div id="stage">
   <svg id="map" class="layer" viewBox="-500 -500 1000 1000">
-    <circle r="210" fill="none" stroke="var(--guide-ring)" stroke-width="1.5" stroke-dasharray="4 6"></circle>
-    <circle r="390" fill="none" stroke="var(--guide-ring)" stroke-width="1"></circle>
+    <g id="guide">
+      <circle r="210" fill="none" stroke="var(--guide-ring)" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+      <circle r="330" fill="none" stroke="var(--guide-ring)" stroke-width="1"></circle>
+    </g>
   </svg>
   <div id="logo">
     <svg id="word" class="layer" viewBox="-500 -500 1000 1000">
@@ -626,14 +582,12 @@
 
 <div id="panel">
   <div class="bar">
-    <button id="back" aria-label="뒤로">←</button>
     <span id="ptitle"></span>
     <button id="close" aria-label="닫기">✕</button>
   </div>
-  <ul id="plist"></ul>
-  <div id="detail" hidden>
+  <div id="detail">
     <h2 id="dtitle"></h2>
-    <p>상세 화면 준비 중</p>
+    <p id="ddesc"></p>
   </div>
 </div>
 
@@ -642,224 +596,325 @@
 <div id="wipe"></div>
 
 <script>
-const NAMES = ['ARCE TEST', '시험 내용 정리', '실천 · 복습 · 예습', 'PERFORMANCE', 'ARCE INTELLIGENCE\n(II)'];
+/* =========================================================
+   1. 노드 데이터 (여기만 수정하면 마인드맵이 자동으로 바뀜)
+   - kids: 하위 노드 배열 (없으면 최하위 노드)
+   - open: 'auth'면 로그인 창 열기
+   - detail: 상세 패널에 보일 설명
+   - small: 문항 노드처럼 작은 크기로 표시
+   ========================================================= */
+
+const leaves = (a, b) => Array.from({ length: b - a + 1 }, (_, k) => ({
+  name: `문항 ${a + k}`,
+  small: true,
+}));
+
+// 문항 수 노드 → 그룹(5문항씩) → 문항 N
+const countNode = total => {
+  const g = total / 5;
+  const kids = [];
+  let start = 1;
+  for (let k = 0; k < g; k++) {
+    const sz = Math.floor(total / g) + (k < total % g ? 1 : 0);
+    kids.push({
+      name: `GROUP ${String(k + 1).padStart(2, '0')} · ${start}–${start + sz - 1}`,
+      kids: leaves(start, start + sz - 1),
+    });
+    start += sz;
+  }
+  return { name: `${total}문항`, kids };
+};
+
+const DIFFICULTY = [
+  { name: 'FDN',  kids: [10, 15, 20, 25, 30].map(countNode) },
+  { name: 'STD',  kids: [10, 15, 20, 25, 30].map(countNode) },
+  { name: 'ADV',  kids: [10, 15, 20, 25, 30].map(countNode) },
+  { name: 'MSTR', kids: [2, 3, 4, 5].map(n => ({ name: `${n}문항`, kids: leaves(1, n) })) },
+  { name: 'GM',   kids: [1, 2, 3].map(n => ({ name: `${n}문항`, kids: leaves(1, n) })) },
+  { name: 'IMP',  kids: leaves(1, 1) },
+];
+
+const THEMES = ['ARCE Classic', 'Apple', 'Cyberpunk', 'AI Laboratory', 'OpenAI', 'Luxury Tech']
+  .map(name => ({ name }));
+
+const TREE = [
+  { name: '시험 범위 분석', kids: [
+    { name: '시험 범위 입력', kids: [
+      { name: '직접 입력' }, { name: '파일 업로드' }, { name: '단원 선택' },
+    ]},
+    { name: '핵심 개념 정리', kids: [
+      { name: '개념 목록' }, { name: '개념 상세 설명' },
+    ]},
+    { name: '중요도 분석', kids: [
+      { name: '단원별 중요도' }, { name: '출제 빈도 분석' },
+    ]},
+    { name: '출제 예상 분석' },
+  ]},
+  { name: '시험 생성', kids: [
+    { name: '시험 종류 선택', kids: [
+      { name: '실전 모의고사' }, { name: '단원별 시험' }, { name: '약점 보완 시험' },
+    ]},
+    { name: '예상 문제 생성' },
+    { name: '난이도 선택', kids: DIFFICULTY },
+    { name: '개인별 시험 설정' },
+    { name: '25개 영역별 시험', detail: '25개 영역의 공식 명칭이 확정되면 추가됩니다.' },
+  ]},
+  { name: '시험 응시 및 채점', kids: [
+    { name: '시험 응시', kids: [{ name: '문항 풀이' }, { name: '답안 제출' }] },
+    { name: '채점 및 해설', kids: [{ name: '자동 채점' }, { name: '합격 판정' }, { name: '문항별 해설' }] },
+    { name: '시험 결과 저장' },
+  ]},
+  { name: '취약점 진단', kids: [
+    { name: '오답 분석', kids: [{ name: '오답 목록' }, { name: '오답 원인 분류' }] },
+    { name: '취약 개념 발견', kids: [
+      { name: '개념별 정답률' }, { name: '취약 단원 목록' },
+    ]},
+    { name: '잘한 부분과 부족한 부분 구분' },
+    { name: '사고력 및 문제 해결력 분석', kids: [
+      { name: '논리적 사고' }, { name: '분석적 사고' }, { name: '문제 해결' },
+      { name: '창의적 사고' }, { name: '판단 및 의사결정' },
+    ]},
+    { name: '개선 방법 제공', kids: [{ name: '개념 보완' }, { name: '문제 유형 연습' }] },
+  ]},
+  { name: '학습 계획 및 실천', kids: [
+    { name: '학습 계획', kids: [{ name: '목표 설정' }, { name: '기간별 계획' }] },
+    { name: '오늘의 학습', kids: [
+      { name: '오늘의 목표' }, { name: '오늘의 과제' },
+    ]},
+    { name: '예습' },
+    { name: '복습', kids: [{ name: '오답 복습' }, { name: '반복 학습' }] },
+    { name: '학습 진도 관리' },
+  ]},
+  { name: '성적 및 실력 분석', kids: [
+    { name: '성적 기록' },
+    { name: '성적 추이 및 성장 분석' },
+    { name: '목표 달성률' },
+  ]},
+  { name: 'AI 학습 지원', kids: [
+    { name: '개념 질문' }, { name: '해설 요청' }, { name: '학습 방향 제안' },
+  ]},
+  { name: '계정 및 설정', kids: [
+    { name: '로그인 및 회원가입', open: 'auth' },
+    { name: '나의 시험 기록', kids: [{ name: '시험 기록 목록' }, { name: '기록 상세' }] },
+    { name: '사용자별 학습 데이터 관리' },
+    { name: '데이터 내보내기' },
+    { name: '설정', kids: [
+      { name: '테마 선택', kids: THEMES },
+      { name: '알림 설정' },
+    ]},
+    { name: '고객 지원', kids: [{ name: '이용약관' }, { name: '개인정보처리방침' }] },
+  ]},
+];
+
+// 사이드 메뉴 버튼 → 열 노드 경로
+const MENU_PATHS = {
+  home: [],
+  create: ['시험 생성'],
+  scope: ['시험 범위 분석'],
+  study: ['학습 계획 및 실천'],
+  record: ['계정 및 설정', '나의 시험 기록'],
+  perf: ['성적 및 실력 분석'],
+  settings: ['계정 및 설정', '설정'],
+  support: ['계정 및 설정', '고객 지원'],
+};
+
+// 1차 노드별 배경 색 (CONCEPTS 순환 사용)
+const CONCEPTS = [
+  ['rgba(24,88,214,.28)', 'rgba(14,165,233,.20)', 'rgba(179,197,255,.15)'],
+  ['rgba(0,101,145,.26)', 'rgba(57,184,253,.18)', 'rgba(137,206,255,.14)'],
+  ['rgba(15,118,110,.24)', 'rgba(51,138,132,.18)', 'rgba(137,206,255,.12)'],
+  ['rgba(180,83,9,.22)', 'rgba(14,165,233,.16)', 'rgba(179,197,255,.12)'],
+  ['rgba(0,65,172,.28)', 'rgba(14,165,233,.22)', 'rgba(179,197,255,.16)'],
+];
+const DEFAULT_C = ['rgba(24,88,214,.22)', 'rgba(14,165,233,.16)', 'rgba(179,197,255,.12)'];
+
+/* =========================================================
+   2. 공통 요소
+   ========================================================= */
+
 const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
 const mk = (tag, attrs, parent) => {
   const el = document.createElementNS(NS, tag);
   for (const k in attrs) el.setAttribute(k, attrs[k]);
   parent.appendChild(el);
   return el;
 };
-const map = document.getElementById('map');
-const world = mk('g', { id: 'world' }, map);
-const subLayer = mk('g', {}, map);
-let mainReady = false;
-const branches = NAMES.map((name, i) => {
-  const a = (-90 + i * 72) * Math.PI / 180;
-  const cx = Math.round(390 * Math.cos(a)), cy = Math.round(390 * Math.sin(a));
-  const x0 = Math.round(205 * Math.cos(a)), y0 = Math.round(205 * Math.sin(a));
-  const g = mk('g', { class: 'br' }, world);
-  const ca = Math.cos(a), sa = Math.sin(a);
-  const te = Math.min(Math.abs(ca) > 1e-9 ? 150 / Math.abs(ca) : Infinity, Math.abs(sa) > 1e-9 ? 42 / Math.abs(sa) : Infinity) + 2;
-  mk('path', { class: 'ln', pathLength: 1, d: `M${x0} ${y0}L${(cx - ca * te).toFixed(1)} ${(cy - sa * te).toFixed(1)}` }, g);
-  const t = mk('g', { transform: `translate(${cx} ${cy})` }, g);
+
+const map = $('map');
+const guide = $('guide');
+const layer = mk('g', {}, map);          // 노드가 그려지는 영역
+const logo = $('logo');
+const atmo = $('atmo');
+const svc = $('svc');
+const aiEl = $('ai');
+
+const ROOT_R = 330;                      // 1차 노드 반지름
+const CHILD_RX = 360, CHILD_RY = 290;    // 하위 노드 타원 반지름
+const ROOT_SIZE = { w: 300, h: 84 };
+const NODE_SIZE = { w: 240, h: 70 };
+const SMALL_SIZE = { w: 150, h: 52 };
+
+let path = [];                           // 현재 열려 있는 노드 경로
+
+/* =========================================================
+   3. 위치 계산 & 그리기
+   ========================================================= */
+
+const ringPos = (i, n, isRoot) => {
+  const a = (-90 + i * 360 / n) * Math.PI / 180;
+  const rx = isRoot ? ROOT_R : CHILD_RX;
+  const ry = isRoot ? ROOT_R : CHILD_RY;
+  return { x: Math.round(rx * Math.cos(a)), y: Math.round(ry * Math.sin(a)) };
+};
+
+const edgeDist = (ux, uy, w, h) => Math.min(
+  Math.abs(ux) > 1e-9 ? (w / 2) / Math.abs(ux) : Infinity,
+  Math.abs(uy) > 1e-9 ? (h / 2) / Math.abs(uy) : Infinity
+);
+
+const drawNode = (node, i, n, isRoot, delay) => {
+  const { x, y } = ringPos(i, n, isRoot);
+  const size = node.small ? SMALL_SIZE : (isRoot ? ROOT_SIZE : NODE_SIZE);
+  const L = Math.hypot(x, y);
+  const ux = x / L, uy = y / L;
+
+  const startR = isRoot ? 205 : edgeDist(ux, uy, NODE_SIZE.w, NODE_SIZE.h) + 12;
+  const endR = L - edgeDist(ux, uy, size.w, size.h) - 2;
+
+  const g = mk('g', { class: 'br' }, layer);
+  mk('path', {
+    class: 'ln',
+    pathLength: 1,
+    d: `M${(ux * startR).toFixed(1)} ${(uy * startR).toFixed(1)}L${(ux * endR).toFixed(1)} ${(uy * endR).toFixed(1)}`,
+  }, g);
+
+  const t = mk('g', { transform: `translate(${x} ${y})` }, g);
   const nd = mk('g', { class: 'nd' }, t);
-  mk('rect', { x: -150, y: -42, width: 300, height: 84, rx: 42 }, nd);
-  const tx = mk('text', { 'text-anchor': 'middle' }, nd);
-  name.split('\n').forEach((ln, k, arr) => { mk('tspan', { x: 0, dy: k === 0 ? `${0.35 - (arr.length - 1) * 0.55}em` : '1.1em' }, tx).textContent = ln; });
-  return g;
-});
-const logo = document.getElementById('logo');
-setTimeout(() => logo.classList.add('show'), 50);
-setTimeout(() => logo.classList.add('shrink'), 1200);
-setTimeout(() => document.body.classList.add('b'), 1200);
-setTimeout(() => {
-  logo.classList.add('live');
-  branches.forEach((b, i) => {
-    setTimeout(() => b.classList.add('draw'), i * 300);
-    setTimeout(() => b.classList.add('pop'), i * 300 + 600);
-    if (i === NAMES.length - 1) setTimeout(() => { mainReady = true; }, i * 300 + 600 + 450);
-  });
-}, 2800);
-const SUBS = [
-  ['시험 생성', '실전 모의고사', '문제 풀이', '채점 및 해설', '오답 분석', '난이도 설정'],
-  ['시험 범위 입력', '핵심 개념 정리', '중요도 분석', '출제 예상', '취약점 발견', '최종 요약'],
-  ['학습 계획', '오늘의 학습', '예습', '복습', '반복 학습', '학습 진도'],
-  ['성적 기록', '성적 분석', '성장 추이', '강점 분석', '약점 분석', '목표 달성률'],
-  ['II TEST', '논리적 사고', '분석적 사고', '문제 해결', '창의적 사고', '판단 및 의사결정', '결과 분석', '사고력 훈련']
-];
-const panel = document.getElementById('panel'), plist = document.getElementById('plist'), ptitle = document.getElementById('ptitle'), detail = document.getElementById('detail'), dtitle = document.getElementById('dtitle');
-const showList = () => { detail.hidden = true; plist.hidden = false; };
-const openDetail = s => { dtitle.textContent = s; plist.hidden = true; detail.hidden = false; };
-const pos = i => { const a = (-90 + i * 72) * Math.PI / 180; return [Math.round(390 * Math.cos(a)), Math.round(390 * Math.sin(a))]; };
-let open = null;
-const expand = i => {
-  open = i;
-  document.body.classList.add('exp');
-  setConcept(i);
-  subLayer.classList.add('busy');
-  setTimeout(() => subLayer.classList.remove('busy'), 1030 + (SUBS[i].length - 1) * 300 + 600 + 450);
-  const [x, y] = pos(i);
-  map.classList.add('exp');
-  logo.style.opacity = 0;
-  world.style.transform = `translate(${-x}px,${-y}px)`;
-  branches.forEach((b, k) => { if (k !== i) b.classList.add('dim'); });
-  const n = SUBS[i].length;
-  SUBS[i].forEach((s, k) => {
-    const ang = (-90 + k * 360 / n) * Math.PI / 180;
-    const sx = Math.round(360 * Math.cos(ang)), sy = Math.round(290 * Math.sin(ang));
-    const g = mk('g', { class: 'br' }, subLayer);
-    const ux = sx / Math.hypot(sx, sy), uy = sy / Math.hypot(sx, sy);
-    const tt = Math.min(Math.abs(ux) > 1e-9 ? 150 / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-9 ? 42 / Math.abs(uy) : Infinity) + 12;
-    mk('path', { class: 'ln', pathLength: 1, d: `M${(ux * tt).toFixed(1)} ${(uy * tt).toFixed(1)}L${sx} ${sy}` }, g);
-    const t = mk('g', { transform: `translate(${sx} ${sy})` }, g);
-    const nd = mk('g', { class: 'nd' }, t);
-    mk('rect', { x: -120, y: -35, width: 240, height: 70, rx: 35 }, nd);
-    mk('text', { 'text-anchor': 'middle', dy: '.35em' }, nd).textContent = s;
-    nd.setAttribute('data-act', reg(() => onL2(s, sx, sy)));
-    setTimeout(() => g.classList.add('draw'), 1030 + k * 300);
-    setTimeout(() => g.classList.add('pop'), 1030 + k * 300 + 600);
-  });
-};
-const collapse = () => {
-  open = null;
-  map.classList.remove('exp');
-  logo.style.opacity = '';
-  world.style.transform = '';
-  branches.forEach(b => b.classList.remove('dim'));
-  document.body.classList.remove('exp');
-  setConcept(null);
-  snaps.length = 0;
-  subLayer.innerHTML = '';
-  subLayer.style.transform = '';
-  world.style.opacity = '';
-};
-branches.forEach((b, i) => b.querySelector('.nd').addEventListener('click', () => {
-  if (!mainReady) return;
-  if (open === null) expand(i); else if (open === i) collapse();
-}));
-document.getElementById('back').onclick = () => { if (!detail.hidden) showList(); else panel.classList.remove('on'); };
-document.getElementById('close').onclick = () => panel.classList.remove('on');
+  mk('rect', { x: -size.w / 2, y: -size.h / 2, width: size.w, height: size.h, rx: size.h / 2 }, nd);
+  mk('text', { 'text-anchor': 'middle', dy: '.35em' }, nd).textContent = node.name;
+  nd.addEventListener('click', () => onNodeTap(node));
 
-subLayer.style.transition = 'transform .9s cubic-bezier(.2,.8,.2,1)';
-const DIFF = ['GM', 'MSTR', 'IMP', 'ADV', 'STD', 'FDN'];
-const QCOUNT = [10, 15, 20, 25, 30];
-const RANGE = { GM: [1, 2, 3], MSTR: [2, 3, 4, 5] };
-const place = (lx, ly, labels, w, h, onTap) => {
-  const n = labels.length;
-  subLayer.classList.add('busy');
-  setTimeout(() => subLayer.classList.remove('busy'), 1000 + (n - 1) * 300 + 600 + 450);
-  labels.forEach((label, k) => {
-    const ang = (-90 + k * 360 / n) * Math.PI / 180;
-    const x = lx + Math.round(360 * Math.cos(ang)), y = ly + Math.round(290 * Math.sin(ang));
-    const len = Math.hypot(x - lx, y - ly), ux = (x - lx) / len, uy = (y - ly) / len;
-    const tt = Math.min(Math.abs(ux) > 1e-9 ? 150 / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-9 ? 42 / Math.abs(uy) : Infinity) + 12;
-    const g = mk('g', { class: 'br' }, subLayer);
-    const te = Math.min(w / 2 / Math.max(Math.abs(ux), 1e-9), h / 2 / Math.max(Math.abs(uy), 1e-9)) + 2;
-    mk('path', { class: 'ln', pathLength: 1, d: `M${(lx + ux * tt).toFixed(1)} ${(ly + uy * tt).toFixed(1)}L${(x - ux * te).toFixed(1)} ${(y - uy * te).toFixed(1)}` }, g);
-    const t = mk('g', { transform: `translate(${x} ${y})` }, g);
-    const nd = mk('g', { class: 'nd' }, t);
-    mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: h / 2 }, nd);
-    mk('text', { 'text-anchor': 'middle', dy: '.35em' }, nd).textContent = label;
-    nd.setAttribute('data-act', reg(() => onTap(label, x, y)));
-    setTimeout(() => g.classList.add('draw'), 1000 + k * 300);
-    setTimeout(() => g.classList.add('pop'), 1000 + k * 300 + 600);
-  });
-};
-const focus = (lx, ly, label, w, h) => {
-  snaps.push({ html: subLayer.innerHTML, tf: subLayer.style.transform, op: world.style.opacity });
-  subLayer.innerHTML = '';
-  const c = mk('g', { class: 'br pop' }, subLayer);
-  const t = mk('g', { transform: `translate(${lx} ${ly})` }, c);
-  const nd = mk('g', { class: 'nd' }, t);
-  mk('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: h / 2 }, nd);
-  mk('text', { 'text-anchor': 'middle', dy: '.35em' }, nd).textContent = label;
-  subLayer.style.transform = `translate(${-lx}px,${-ly}px)`;
-  world.style.opacity = 0;
-};
-const questions = (lx, ly, a, b) => place(lx, ly, Array.from({ length: b - a + 1 }, (_, k) => `문항 ${a + k}`), 150, 52, label => { openDetail(label); panel.classList.add('on'); });
-const showQuestions = (x, y, label, a, b) => { focus(x, y, label, 240, 70); questions(x, y, a, b); };
-const showGroups = (x, y, n) => {
-  focus(x, y, n + '문항', 240, 70);
-  const g = n / 5;
-  const labels = [], ranges = [];
-  let start = 1;
-  for (let k = 0; k < g; k++) {
-    const sz = Math.floor(n / g) + (k < n % g ? 1 : 0);
-    labels.push(`GROUP ${String(k + 1).padStart(2, '0')} · ${start}–${start + sz - 1}`);
-    ranges.push([start, start + sz - 1]);
-    start += sz;
-  }
-  place(x, y, labels, 240, 70, (label, gx, gy) => {
-    const i = labels.indexOf(label);
-    showQuestions(gx, gy, label, ranges[i][0], ranges[i][1]);
-  });
-};
-const onDiff = (d, x, y) => {
-  focus(x, y, d, 240, 70);
-  if (d === 'IMP') return questions(x, y, 1, 1);
-  if (RANGE[d]) return place(x, y, RANGE[d].map(n => n + '문항'), 240, 70, (label, cx, cy) => { focus(cx, cy, label, 240, 70); questions(cx, cy, 1, parseInt(label)); });
-  place(x, y, QCOUNT.map(n => n + '문항'), 240, 70, (label, cx, cy) => showGroups(cx, cy, parseInt(label)));
-};
-const onL2 = (s, x, y) => {
-  if (s !== '시험 생성') { openDetail(s); panel.classList.add('on'); return; }
-  focus(x, y, s, 240, 70);
-  place(x, y, DIFF, 240, 70, onDiff);
-};
-const acts = {};
-let actId = 0;
-const reg = fn => { acts[++actId] = fn; return actId; };
-const snaps = [];
-subLayer.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el) acts[el.getAttribute('data-act')](); });
-const back = () => {
-  if (!snaps.length) return collapse();
-  const s = snaps.pop();
-  subLayer.innerHTML = s.html;
-  subLayer.style.transform = s.tf;
-  world.style.opacity = s.op;
-};
-document.getElementById('back2').onclick = back;
-
-const side = document.getElementById('side'), scrim = document.getElementById('scrim');
-const toggleSide = on => { side.classList.toggle('on', on); scrim.classList.toggle('on', on); };
-document.getElementById('menuBtn').onclick = () => toggleSide(!side.classList.contains('on'));
-scrim.onclick = () => toggleSide(false);
-const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1600); };
-const goMain = i => { if (!mainReady) return toast('잠시만 기다려 주세요'); if (open !== null) collapse(); expand(i); };
-const MENU = { home: () => { if (open !== null) collapse(); }, create: () => goMain(0), scope: () => goMain(1), study: () => goMain(2), perf: () => goMain(3) };
-document.querySelectorAll('#side [data-m]').forEach(b => b.onclick = () => {
-  const m = b.dataset.m;
-  toggleSide(false);
-  if (MENU[m]) MENU[m](); else toast('준비 중인 기능입니다');
-});
-const auth = document.getElementById('auth');
-document.getElementById('authBtn').onclick = () => auth.classList.add('on');
-document.getElementById('authClose').onclick = () => auth.classList.remove('on');
-document.querySelectorAll('#auth .tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#auth .tabs button').forEach(x => x.classList.toggle('on', x === b));
-  document.getElementById('submit').textContent = b.dataset.t === 'login' ? '로그인' : '회원가입';
-});
-document.getElementById('submit').onclick = () => {
-  document.getElementById('authMsg').textContent = '인증 서버가 아직 연결되지 않아 로그인할 수 없습니다.';
+  setTimeout(() => g.classList.add('draw'), delay);
+  setTimeout(() => g.classList.add('pop'), delay + 600);
 };
 
-const CONCEPTS = [
-  ['rgba(24,88,214,.28)', 'rgba(14,165,233,.20)', 'rgba(179,197,255,.15)'],
-  ['rgba(0,101,145,.26)', 'rgba(57,184,253,.18)', 'rgba(137,206,255,.14)'],
-  ['rgba(15,118,110,.24)', 'rgba(51,138,132,.18)', 'rgba(137,206,255,.12)'],
-  ['rgba(180,83,9,.22)', 'rgba(14,165,233,.16)', 'rgba(179,197,255,.12)'],
-  ['rgba(0,65,172,.28)', 'rgba(14,165,233,.22)', 'rgba(179,197,255,.16)']
-];
-const DEFAULT_C = ['rgba(24,88,214,.22)', 'rgba(14,165,233,.16)', 'rgba(179,197,255,.12)'];
-const atmo = document.getElementById('atmo');
-const svc = document.getElementById('svc');
-const setConcept = i => {
-  const c = i === null ? DEFAULT_C : CONCEPTS[i];
+const drawCenter = node => {
+  const g = mk('g', { class: 'br pop' }, layer);
+  const nd = mk('g', { class: 'nd' }, g);
+  mk('rect', { x: -120, y: -35, width: 240, height: 70, rx: 35 }, nd);
+  mk('text', { 'text-anchor': 'middle', dy: '.35em' }, nd).textContent = node.name;
+  nd.addEventListener('click', goBack);
+};
+
+/* =========================================================
+   4. 화면 전환
+   ========================================================= */
+
+const kidsOf = node => node.kids || [];
+
+const setConcept = idx => {
+  const c = idx < 0 ? DEFAULT_C : CONCEPTS[idx % CONCEPTS.length];
   ['--c1', '--c3', '--c4'].forEach((k, j) => atmo.style.setProperty(k, c[j]));
-  svc.textContent = i === null ? 'MIND MAP' : NAMES[i].replace('\n', ' ');
 };
-const theme = document.getElementById('theme');
-const wipe = document.getElementById('wipe');
+
+const updateChrome = () => {
+  const names = path.map(n => n.name);
+  svc.textContent = names.length ? names.join(' › ') : 'MIND MAP';
+  setConcept(path.length ? TREE.indexOf(path[0]) : -1);
+};
+
+const render = () => {
+  layer.innerHTML = '';
+  const cur = path[path.length - 1] || null;
+  const isRoot = !cur;
+  const kids = isRoot ? TREE : kidsOf(cur);
+
+  document.body.classList.toggle('exp', !isRoot);
+  logo.style.opacity = isRoot ? '' : '0';
+  guide.style.opacity = isRoot ? '1' : '0';
+
+  if (!isRoot) drawCenter(cur);
+
+  layer.classList.add('busy');
+  const stagger = isRoot ? 300 : 120;
+  kids.forEach((node, i) => drawNode(node, i, kids.length, isRoot, i * stagger));
+  setTimeout(() => layer.classList.remove('busy'), kids.length * stagger + 900);
+
+  updateChrome();
+};
+
+const onNodeTap = node => {
+  if (node.open === 'auth') return openAuth();
+  if (kidsOf(node).length) {
+    path.push(node);
+    render();
+    return;
+  }
+  openDetail(node);
+};
+
+const goBack = () => {
+  if (!path.length) return;
+  path.pop();
+  render();
+};
+
+const openPath = names => {
+  const nodes = [];
+  let list = TREE;
+  for (const name of names) {
+    const found = list.find(n => n.name === name);
+    if (!found) return;
+    nodes.push(found);
+    list = kidsOf(found);
+  }
+  path = nodes;
+  render();
+};
+
+/* =========================================================
+   5. 패널 / 메뉴 / 로그인 창
+   ========================================================= */
+
+const openDetail = node => {
+  $('ptitle').textContent = node.name;
+  $('dtitle').textContent = node.name;
+  $('ddesc').textContent = node.detail || '상세 화면 준비 중';
+  $('panel').classList.add('on');
+};
+$('close').onclick = () => $('panel').classList.remove('on');
+
+const toggleSide = on => {
+  $('side').classList.toggle('on', on);
+  $('scrim').classList.toggle('on', on);
+};
+$('menuBtn').onclick = () => toggleSide(!$('side').classList.contains('on'));
+$('scrim').onclick = () => toggleSide(false);
+document.querySelectorAll('#side [data-m]').forEach(b => {
+  b.onclick = () => {
+    toggleSide(false);
+    openPath(MENU_PATHS[b.dataset.m] || []);
+  };
+});
+
+$('back2').onclick = goBack;
+
+const openAuth = () => $('auth').classList.add('on');
+$('authBtn').onclick = openAuth;
+$('authClose').onclick = () => $('auth').classList.remove('on');
+document.querySelectorAll('#auth .tabs button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#auth .tabs button').forEach(x => x.classList.toggle('on', x === b));
+    $('submit').textContent = b.dataset.t === 'login' ? '로그인' : '회원가입';
+  };
+});
+$('submit').onclick = () => {
+  $('authMsg').textContent = '인증 서버가 아직 연결되지 않아 로그인할 수 없습니다.';
+};
+
+const theme = $('theme');
+const wipe = $('wipe');
 theme.onclick = () => {
   const toLight = !document.documentElement.classList.contains('light');
   wipe.style.background = toLight ? '#FAF8FF' : '#0B1326';
@@ -870,8 +925,10 @@ theme.onclick = () => {
   }, 420);
 };
 
-/* ===== AI 연결 상태 (실시간) ===== */
-const aiEl = document.getElementById('ai');
+/* =========================================================
+   6. AI 연결 (실제 ARCE 기능에서 사용)
+   ========================================================= */
+
 const AI_TEXT = {
   checking: 'AI 확인 중',
   busy: 'AI 응답 중',
@@ -881,11 +938,9 @@ const AI_TEXT = {
 const setAiStatus = state => {
   aiEl.textContent = AI_TEXT[state];
   aiEl.classList.remove('online', 'offline', 'busy');
-  if (state !== 'checking') aiEl.classList.add(state);
-  else aiEl.classList.add('busy');
+  aiEl.classList.add(state === 'checking' ? 'busy' : state);
 };
 
-/* 페이지 로드 시 서버의 키 설정 여부 확인 */
 const checkAiOnLoad = async () => {
   setAiStatus('checking');
   try {
@@ -897,7 +952,6 @@ const checkAiOnLoad = async () => {
   }
 };
 
-/* 실제 ARCE 기능에서 사용하는 AI 호출 함수 */
 window.ARCE_AI = async function (prompt, task = 'general') {
   setAiStatus('busy');
   let res;
@@ -928,6 +982,18 @@ window.ARCE_AI = async function (prompt, task = 'general') {
   setAiStatus('online');
   return data.answer;
 };
+
+/* =========================================================
+   7. 인트로 & 시작
+   ========================================================= */
+
+setTimeout(() => logo.classList.add('show'), 50);
+setTimeout(() => logo.classList.add('shrink'), 1200);
+setTimeout(() => document.body.classList.add('b'), 1200);
+setTimeout(() => {
+  logo.classList.add('live');
+  render();
+}, 2800);
 
 checkAiOnLoad();
 </script>
