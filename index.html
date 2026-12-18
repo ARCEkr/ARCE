@@ -509,10 +509,6 @@
   }
   #toast.on { opacity: 1; }
 
-  /* AI 연결 테스트 영역 (출시 전 삭제) */
-  #arce-test-area { position: fixed; left: 0; right: 0; bottom: 0; z-index: 22; padding: 12px; text-align: center; background: var(--top-bg); }
-  #arce-test-area pre { white-space: pre-wrap; font-size: 12px; color: var(--fg-muted); margin: 8px 0 0; }
-
   #wipe { position: fixed; inset: 0; z-index: 30; pointer-events: none; transform: translateX(-100%); }
   #wipe.go { animation: wipe 0.85s ease-in-out forwards; }
   @keyframes wipe {
@@ -629,11 +625,6 @@
 <button id="back2" aria-label="이전">←</button>
 <button id="theme">LIGHT</button>
 <div id="wipe"></div>
-
-<div id="arce-test-area">
-  <button id="arce-test-btn">ARCE AI 연결 테스트</button>
-  <pre id="arce-test-result"></pre>
-</div>
 
 <script>
 const NAMES = ['ARCE TEST', '시험 내용 정리', '실천 · 복습 · 예습', 'PERFORMANCE', 'ARCE INTELLIGENCE\n(II)'];
@@ -864,7 +855,7 @@ theme.onclick = () => {
   }, 420);
 };
 
-/* ===== AI 연결 ===== */
+/* ===== AI 연결 (실제 ARCE 기능에서 사용) ===== */
 const aiEl = document.getElementById('ai');
 const setAiStatus = online => {
   aiEl.textContent = 'AI ' + (online ? 'ONLINE' : 'OFFLINE');
@@ -881,26 +872,16 @@ window.ARCE_AI = async function (prompt, task = 'general') {
   try {
     data = await res.json();
   } catch {
+    setAiStatus(false);
     throw new Error(`서버 응답 오류 (HTTP ${res.status})`);
   }
   if (!res.ok || !data.success) {
+    setAiStatus(false);
     throw new Error(data.error || 'AI 연결에 실패했습니다.');
   }
+  setAiStatus(true);
   return data.answer;
 };
-
-document.getElementById('arce-test-btn').addEventListener('click', async () => {
-  const result = document.getElementById('arce-test-result');
-  result.textContent = 'Gemini 응답 대기 중...';
-  try {
-    const answer = await window.ARCE_AI('ARCE 연결 테스트야. 정상 연결됐다면 OK라고 답해줘.', 'connection_test');
-    result.textContent = '연결 성공!\n\n' + answer;
-    setAiStatus(true);
-  } catch (error) {
-    result.textContent = '연결 실패: ' + error.message;
-    setAiStatus(false);
-  }
-});
 </script>
 </body>
 </html>
