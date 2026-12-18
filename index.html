@@ -1,661 +1,14 @@
-<!DOCTYPE html><html lang="ko"><head>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARCE — Precision AI Mindmap</title>
 <meta name="claude:search" content="ARCE 웹사이트 인트로 애니메이션입니다. 검정 배경에 흰색 ARCE 로고가 나타났다가 작아지고, 중앙 로고 주변으로 메뉴 마인드맵이 순서대로 펼쳐집니다. 중앙의 A와 O는 각각 5초, 7.5초 주기로 회전하고 궤도 고리에는 빛이 흐릅니다.">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent': '#0EA5E9',
-        'success': '#0F766E',
-        'warning': '#B45309',
-        'light-primary': '#0041AC',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#1858D6',
-        'light-on-primary-container': '#D4DCFF',
-        'light-secondary': '#006591',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#C9E6FF',
-        'light-on-secondary-container': '#00344D',
-        'light-tertiary': '#832D00',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFDBCE',
-        'light-on-tertiary-container': '#5A1C00',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF8FF',
-        'light-on-background': '#131B2E',
-        'light-surface': '#FAF8FF',
-        'light-surface-dim': '#D2D9F4',
-        'light-surface-bright': '#FAF8FF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F2F3FF',
-        'light-surface-container': '#EAEDFF',
-        'light-surface-container-high': '#E2E7FF',
-        'light-surface-container-highest': '#DAE2FD',
-        'light-on-surface': '#131B2E',
-        'light-surface-variant': '#DFE2F3',
-        'light-on-surface-variant': '#434654',
-        'light-outline': '#737686',
-        'light-outline-variant': '#C3C6D6',
-        'light-inverse-surface': '#283044',
-        'light-inverse-on-surface': '#EEF0FF',
-        'light-inverse-primary': '#B3C5FF',
-        'dark-primary': '#B3C5FF',
-        'dark-on-primary': '#002A76',
-        'dark-primary-container': '#1858D6',
-        'dark-on-primary-container': '#D4DCFF',
-        'dark-secondary': '#89CEFF',
-        'dark-on-secondary': '#00344D',
-        'dark-secondary-container': '#004C6E',
-        'dark-on-secondary-container': '#C9E6FF',
-        'dark-tertiary': '#FFB599',
-        'dark-on-tertiary': '#5A1C00',
-        'dark-tertiary-container': '#7F2B00',
-        'dark-on-tertiary-container': '#FFDBCE',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#0B1326',
-        'dark-on-background': '#DAE2FD',
-        'dark-surface': '#0B1326',
-        'dark-surface-dim': '#0B1326',
-        'dark-surface-bright': '#31394D',
-        'dark-surface-container-lowest': '#060E20',
-        'dark-surface-container-low': '#131B2E',
-        'dark-surface-container': '#171F33',
-        'dark-surface-container-high': '#222A3D',
-        'dark-surface-container-highest': '#2D3449',
-        'dark-on-surface': '#DAE2FD',
-        'dark-surface-variant': '#434654',
-        'dark-on-surface-variant': '#C3C6D6',
-        'dark-outline': '#8D90A0',
-        'dark-outline-variant': '#434654',
-        'dark-inverse-surface': '#DAE2FD',
-        'dark-inverse-on-surface': '#283044',
-        'dark-inverse-primary': '#1155D3',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '40px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"Noto Sans KR"', 'sans-serif'],
-        'body': ['"Noto Sans KR"', 'sans-serif'],
-        'label': ['"Noto Sans KR"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '600' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
-        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '500' }],
-        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.04em', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'surface-enter': '240ms',
-        'surface-exit': '160ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
-<style data-stitch-css-vh="b7290e972bc6a3ff===
-  :root {
-    --bg: #0B1326;
-    --surface: #131B2E;
-    --surface-elevated: #171F33;
-    --fg: #DAE2FD;
-    --fg-muted: #8D90A0;
-    --primary: #B3C5FF;
-    --on-primary: #002A76;
-    --accent: #89CEFF;
-    --border: rgba(195, 198, 214, 0.18);
-    --border-strong: rgba(179, 197, 255, 0.45);
-    --node-fill: #131B2E;
-    --node-stroke: rgba(179, 197, 255, 0.55);
-    --line-stroke: rgba(141, 144, 160, 0.45);
-    --orbit-glow: #89CEFF;
-    --logo-stroke: #DAE2FD;
-    --top-bg: rgba(11, 19, 38, 0.78);
-    --drawer-bg: rgba(19, 27, 46, 0.96);
-    --scrim: rgba(6, 14, 32, 0.65);
-    --guide-ring: rgba(195, 198, 214, 0.12);
-    --c1: rgba(24, 88, 214, 0.22);
-    --c3: rgba(14, 165, 233, 0.16);
-    --c4: rgba(179, 197, 255, 0.12);
-  }
-
-  html.light {
-    --bg: #FAF8FF;
-    --surface: #FFFFFF;
-    --surface-elevated: #F2F3FF;
-    --fg: #131B2E;
-    --fg-muted: #434654;
-    --primary: #0041AC;
-    --on-primary: #FFFFFF;
-    --accent: #006591;
-    --border: #C3C6D6;
-    --border-strong: #0041AC;
-    --node-fill: #FFFFFF;
-    --node-stroke: #0041AC;
-    --line-stroke: #C3C6D6;
-    --orbit-glow: #006591;
-    --logo-stroke: #131B2E;
-    --top-bg: rgba(255, 255, 255, 0.86);
-    --drawer-bg: rgba(255, 255, 255, 0.98);
-    --scrim: rgba(19, 27, 46, 0.28);
-    --guide-ring: rgba(195, 198, 214, 0.45);
-    --c1: rgba(24, 88, 214, 0.08);
-    --c3: rgba(14, 165, 233, 0.08);
-    --c4: rgba(0, 65, 172, 0.06);
-  }
-
-  @property --c1 { syntax: &#39;&lt;color&gt;&#39;; inherits: true; initial-value: rgba(24, 88, 214, 0.22); }
-  @property --c3 { syntax: &#39;&lt;color&gt;&#39;; inherits: true; initial-value: rgba(14, 165, 233, 0.16); }
-  @property --c4 { syntax: &#39;&lt;color&gt;&#39;; inherits: true; initial-value: rgba(179, 197, 255, 0.12); }
-
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    height: 100%;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: &#39;Noto Sans KR&#39;, &#39;Plus Jakarta Sans&#39;, sans-serif;
-    overflow: hidden;
-    transition: background-color 0.35s ease, color 0.35s ease;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  #atmo, #atmo i, #dust { position: fixed; inset: -10%; pointer-events: none; z-index: 0; }
-  #atmo {
-    inset: 0;
-    transition: --c1 1.2s ease, --c3 1.2s ease, --c4 1.2s ease;
-    background:
-      radial-gradient(ellipse 65% 55% at 50% 45%, var(--c1), transparent 72%),
-      radial-gradient(ellipse 75% 60% at 50% 105%, var(--c3), transparent 70%);
-  }
-  #atmo i {
-    display: block;
-    inset: -10%;
-    background: radial-gradient(circle at 28% 58%, var(--c3), transparent 52%);
-    opacity: 0.7;
-  }
-  #atmo i + i {
-    background: radial-gradient(circle at 72% 36%, var(--c4), transparent 48%);
-  }
-  #dust {
-    inset: 0;
-    opacity: 0.35;
-    background-image:
-      radial-gradient(1px 1px at 12% 22%, var(--primary), transparent),
-      radial-gradient(1px 1px at 78% 14%, var(--accent), transparent),
-      radial-gradient(1.5px 1.5px at 40% 70%, var(--primary), transparent),
-      radial-gradient(1px 1px at 88% 66%, var(--accent), transparent),
-      radial-gradient(1px 1px at 22% 88%, var(--primary), transparent);
-  }
-  html.light #dust { opacity: 0.18; }
-
-  /* Top Global Bar */
-  #top {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 60px;
-    z-index: 25;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-    background: var(--top-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    color: var(--fg);
-  }
-  #top button {
-    background: none;
-    border: 0;
-    color: var(--fg);
-    min-width: 40px;
-    min-height: 40px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-  #top button:hover { background: var(--surface-elevated); }
-  #top .brand {
-    font-family: &#39;Plus Jakarta Sans&#39;, sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  #svc {
-    display: none;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: &#39;Red Hat Mono&#39;, monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--fg-muted);
-    white-space: nowrap;
-  }
-  @media (min-width: 640px) { #svc { display: block; } }
-
-  #top .right { display: flex; align-items: center; gap: 8px; }
-  #top .right button#authBtn {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 0 14px;
-    height: 34px;
-    min-height: 34px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 8px;
-  }
-  .ai {
-    font-family: &#39;Red Hat Mono&#39;, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 5px 10px;
-    border-radius: 9999px;
-    border: 1px solid var(--border);
-    background: var(--surface-elevated);
-    color: var(--fg-muted);
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ai.off::before {
-    content: &#34;&#34;;
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  /* Stage &amp; Orbital Logo */
-  #stage {
-    position: absolute;
-    left: 50%;
-    top: calc(50% + 28px);
-    width: min(96vw, calc(100vh - 110px));
-    height: min(96vw, calc(100vh - 110px));
-    transform: translate(-50%, -50%);
-    z-index: 1;
-  }
-  .layer, #logo { position: absolute; inset: 0; width: 100%; height: 100%; }
-  #logo {
-    perspective: 1200px;
-    opacity: 0;
-    transform: translateY(-6.75%) scale(1.35);
-    transition: opacity 0.35s ease-out, transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  #logo.show { opacity: 1; }
-  #logo.shrink { transform: translateY(0) scale(0.7); }
-  #word { transition: opacity 0.9s ease; z-index: 0; }
-  #logo.shrink #word { opacity: 0; }
-  .frame circle { fill: none; stroke: var(--logo-stroke); stroke-width: 3; stroke-opacity: 0.28; }
-  .A, .O { position: absolute; inset: 0; }
-  .A { z-index: 1; animation: spinA 5s linear infinite paused; }
-  .O { z-index: 2; animation: spinO 7.5s linear infinite paused; }
-  #logo &gt; svg:not(#word) { z-index: 10; }
-  @keyframes spinA { to { transform: rotateY(-360deg); } }
-  @keyframes spinO { to { transform: rotateY(-360deg); } }
-  .flow { stroke-dasharray: 12 88; animation: flow 6s linear infinite paused; }
-  @keyframes flow { to { stroke-dashoffset: -100; } }
-  .live .A, .live .O, .live .flow { animation-play-state: running; }
-
-  /* Mindmap SVG Nodes &amp; Lines */
-  .br { transition: opacity 0.5s ease; }
-  .br.dim { opacity: 0; pointer-events: none; }
-  .br .ln {
-    fill: none;
-    stroke: var(--line-stroke);
-    stroke-width: 2;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 0.6s ease, stroke 0.2s ease;
-  }
-  .br.draw .ln { stroke-dashoffset: 0; animation: drawLn 0.6s ease-in-out both; }
-  @keyframes drawLn { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  .br .nd {
-    opacity: 0;
-    transform: scale(0.6);
-    transform-box: fill-box;
-    transform-origin: center;
-    cursor: pointer;
-    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .br.pop .nd { opacity: 1; transform: scale(1); }
-  #map rect {
-    fill: var(--node-fill);
-    stroke: var(--node-stroke);
-    stroke-width: 2;
-    transition: fill 0.15s ease, stroke 0.15s ease;
-  }
-  #map .nd:hover rect {
-    stroke: var(--accent);
-    fill: var(--surface-elevated);
-  }
-  #map text {
-    fill: var(--fg);
-    font-family: &#39;Noto Sans KR&#39;, &#39;Plus Jakarta Sans&#39;, sans-serif;
-    font-weight: 600;
-    font-size: 20px;
-    letter-spacing: -0.01em;
-    pointer-events: none;
-  }
-  #world { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease; }
-  #world .ln { transition: opacity 0.4s ease; }
-  #map.exp #world .ln { opacity: 0; }
-  .busy .nd { pointer-events: none; }
-
-  /* Floating Back &amp; Theme Controls */
-  #back2 {
-    position: fixed;
-    left: 16px;
-    top: 76px;
-    z-index: 20;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-    color: var(--fg);
-    font-size: 18px;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-  #back2:hover { border-color: var(--primary); background: var(--surface-elevated); }
-  body.exp #back2 { display: inline-flex; }
-  #panel.on ~ #back2 { display: none; }
-
-  #theme {
-    position: fixed;
-    right: 16px;
-    top: 76px;
-    z-index: 21;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-    color: var(--fg);
-    padding: 7px 14px;
-    font-family: &#39;Red Hat Mono&#39;, monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-    display: none;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-  #theme:hover { border-color: var(--primary); background: var(--surface-elevated); }
-  body.b #theme { display: inline-flex; align-items: center; gap: 6px; }
-
-  /* Detail Panel */
-  #panel {
-    position: fixed;
-    inset: 0;
-    z-index: 15;
-    background: var(--bg);
-    color: var(--fg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: calc(env(safe-area-inset-top, 0px) + 76px) 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-    overflow-y: auto;
-  }
-  #panel.on { opacity: 1; pointer-events: auto; }
-  #panel .bar {
-    width: 100%;
-    max-width: 440px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: &#39;Plus Jakarta Sans&#39;, &#39;Noto Sans KR&#39;, sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-  }
-  #panel .bar button {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--fg);
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  #plist {
-    list-style: none;
-    margin: 24px 0 0;
-    padding: 0;
-    width: 100%;
-    max-width: 440px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  #plist button {
-    width: 100%;
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--fg);
-    font: 600 15px &#39;Noto Sans KR&#39;, &#39;Plus Jakarta Sans&#39;, sans-serif;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-  }
-  #plist button:hover {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-  #detail {
-    margin-top: 28px;
-    width: 100%;
-    max-width: 440px;
-    padding: 24px;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-  }
-  #detail h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
-  #detail p { color: var(--fg-muted); font-size: 14px; margin: 0; }
-
-  /* Side Navigation Drawer */
-  #side {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(78vw, 300px);
-    z-index: 40;
-    background: var(--drawer-bg);
-    backdrop-filter: blur(16px);
-    border-right: 1px solid var(--border);
-    transform: translateX(-102%);
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    padding: 76px 14px 24px;
-    color: var(--fg);
-  }
-  #side.on { transform: none; }
-  #side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  #side button {
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: 0;
-    color: var(--fg);
-    min-height: 44px;
-    font: 500 15px &#39;Noto Sans KR&#39;, sans-serif;
-    padding: 0 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-  }
-  #side button:hover { background: var(--surface-elevated); }
-  #scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    background: var(--scrim);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  #scrim.on { opacity: 1; pointer-events: auto; }
-
-  /* Auth Modal */
-  .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 45;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--scrim);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-  }
-  .modal.on { opacity: 1; pointer-events: auto; }
-  .modal .card {
-    width: min(90vw, 360px);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    color: var(--fg);
-  }
-  .modal input {
-    height: 44px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface-elevated);
-    color: var(--fg);
-    padding: 0 12px;
-    font-size: 14px;
-  }
-  .modal button {
-    min-height: 42px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--primary);
-    color: var(--on-primary);
-    font: 600 14px &#39;Noto Sans KR&#39;, sans-serif;
-    cursor: pointer;
-  }
-  .modal #authClose {
-    background: var(--surface-elevated);
-    color: var(--fg);
-  }
-  .modal .tabs { display: flex; gap: 6px; padding: 4px; background: var(--surface-elevated); border-radius: 10px; border: 1px solid var(--border); }
-  .modal .tabs button { flex: 1; background: none; border: 0; color: var(--fg-muted); min-height: 36px; border-radius: 6px; }
-  .modal .tabs button.on { background: var(--surface); color: var(--fg); border: 1px solid var(--border); }
-  .modal #authMsg { margin: 0; font-size: 12px; color: var(--fg-muted); min-height: 1.2em; }
-
-  #toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    transform: translateX(-50%);
-    z-index: 50;
-    background: var(--surface-elevated);
-    border: 1px solid var(--border);
-    color: var(--fg);
-    padding: 10px 18px;
-    border-radius: 9999px;
-    font: 500 13px &#39;Noto Sans KR&#39;, sans-serif;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  #toast.on { opacity: 1; }
-
-  #wipe { position: fixed; inset: 0; z-index: 30; pointer-events: none; transform: translateX(-100%); }
-  #wipe.go { animation: wipe 0.85s ease-in-out forwards; }
-  @keyframes wipe {
-    0% { transform: translateX(-100%); }
-    50% { transform: translateX(0); }
-    100% { transform: translateX(100%); }
-  }
-  @media (prefers-reduced-motion: reduce) { #atmo i, #dust, .A, .O, .flow { animation: none; } }
-">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
   :root {
     --bg: #0B1326;
     --surface: #131B2E;
@@ -714,7 +67,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   html, body {
     margin: 0;
     height: 100%;
-    min-height: 884px;
+    min-height: 100dvh;
     background: var(--bg);
     color: var(--fg);
     font-family: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
@@ -752,7 +105,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
   html.light #dust { opacity: 0.18; }
 
-  /* Top Global Bar */
+  /* 상단 바 */
   #top {
     position: fixed;
     left: 0;
@@ -834,22 +187,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     align-items: center;
     gap: 6px;
   }
-  .ai.off::before {
+  .ai::before {
     content: "";
     display: inline-block;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--fg-muted);
   }
+  .ai.online::before { background: #0F766E; }
 
-  /* Stage & Orbital Logo */
+  /* 중앙 로고 & 궤도 */
   #stage {
     position: absolute;
     left: 50%;
     top: calc(50% + 28px);
-    width: min(96vw, calc(884px - 110px));
-    height: min(96vw, calc(884px - 110px));
+    width: min(96vw, calc(100dvh - 110px));
+    height: min(96vw, calc(100dvh - 110px));
     transform: translate(-50%, -50%);
     z-index: 1;
   }
@@ -875,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   @keyframes flow { to { stroke-dashoffset: -100; } }
   .live .A, .live .O, .live .flow { animation-play-state: running; }
 
-  /* Mindmap SVG Nodes & Lines */
+  /* 마인드맵 노드 & 선 */
   .br { transition: opacity 0.5s ease; }
   .br.dim { opacity: 0; pointer-events: none; }
   .br .ln {
@@ -920,7 +274,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   #map.exp #world .ln { opacity: 0; }
   .busy .nd { pointer-events: none; }
 
-  /* Floating Back & Theme Controls */
+  /* 뒤로가기 & 테마 버튼 */
   #back2 {
     position: fixed;
     left: 16px;
@@ -964,7 +318,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   #theme:hover { border-color: var(--primary); background: var(--surface-elevated); }
   body.b #theme { display: inline-flex; align-items: center; gap: 6px; }
 
-  /* Detail Panel */
+  /* 상세 패널 */
   #panel {
     position: fixed;
     inset: 0;
@@ -1041,7 +395,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   #detail h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
   #detail p { color: var(--fg-muted); font-size: 14px; margin: 0; }
 
-  /* Side Navigation Drawer */
+  /* 사이드 메뉴 */
   #side {
     position: fixed;
     top: 0;
@@ -1084,7 +438,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
   #scrim.on { opacity: 1; pointer-events: auto; }
 
-  /* Auth Modal */
+  /* 로그인 모달 */
   .modal {
     position: fixed;
     inset: 0;
@@ -1155,6 +509,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
   #toast.on { opacity: 1; }
 
+  /* AI 연결 테스트 영역 (출시 전 삭제) */
+  #arce-test-area { position: fixed; left: 0; right: 0; bottom: 0; z-index: 22; padding: 12px; text-align: center; background: var(--top-bg); }
+  #arce-test-area pre { white-space: pre-wrap; font-size: 12px; color: var(--fg-muted); margin: 8px 0 0; }
+
   #wipe { position: fixed; inset: 0; z-index: 30; pointer-events: none; transform: translateX(-100%); }
   #wipe.go { animation: wipe 0.85s ease-in-out forwards; }
   @keyframes wipe {
@@ -1171,7 +529,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="brand">ARCE</div>
   <div id="svc">MIND MAP</div>
   <div class="right">
-    <span id="ai" class="ai off">AI OFFLINE</span>
+    <span id="ai" class="ai">AI 확인 전</span>
     <button id="authBtn">로그인</button>
   </div>
 </header>
@@ -1272,6 +630,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <button id="theme">LIGHT</button>
 <div id="wipe"></div>
 
+<div id="arce-test-area">
+  <button id="arce-test-btn">ARCE AI 연결 테스트</button>
+  <pre id="arce-test-result"></pre>
+</div>
+
 <script>
 const NAMES = ['ARCE TEST', '시험 내용 정리', '실천 · 복습 · 예습', 'PERFORMANCE', 'ARCE INTELLIGENCE\n(II)'];
 const NS = 'http://www.w3.org/2000/svg';
@@ -1284,6 +647,7 @@ const mk = (tag, attrs, parent) => {
 const map = document.getElementById('map');
 const world = mk('g', { id: 'world' }, map);
 const subLayer = mk('g', {}, map);
+let mainReady = false;
 const branches = NAMES.map((name, i) => {
   const a = (-90 + i * 72) * Math.PI / 180;
   const cx = Math.round(390 * Math.cos(a)), cy = Math.round(390 * Math.sin(a));
@@ -1411,7 +775,8 @@ const questions = (lx, ly, a, b) => place(lx, ly, Array.from({ length: b - a + 1
 const showQuestions = (x, y, label, a, b) => { focus(x, y, label, 240, 70); questions(x, y, a, b); };
 const showGroups = (x, y, n) => {
   focus(x, y, n + '문항', 240, 70);
-  const g = n / 5 - 1, labels = [], ranges = [];
+  const g = n / 5;
+  const labels = [], ranges = [];
   let start = 1;
   for (let k = 0; k < g; k++) {
     const sz = Math.floor(n / g) + (k < n % g ? 1 : 0);
@@ -1419,7 +784,10 @@ const showGroups = (x, y, n) => {
     ranges.push([start, start + sz - 1]);
     start += sz;
   }
-  place(x, y, labels, 240, 70, (label, gx, gy) => { const i = labels.indexOf(label); showQuestions(gx, gy, label, ranges[i][0], ranges[i][1]); });
+  place(x, y, labels, 240, 70, (label, gx, gy) => {
+    const i = labels.indexOf(label);
+    showQuestions(gx, gy, label, ranges[i][0], ranges[i][1]);
+  });
 };
 const onDiff = (d, x, y) => {
   focus(x, y, d, 240, 70);
@@ -1446,8 +814,6 @@ const back = () => {
 };
 document.getElementById('back2').onclick = back;
 
-const AI_STATUS = 'OFFLINE';
-document.getElementById('ai').textContent = 'AI ' + AI_STATUS;
 const side = document.getElementById('side'), scrim = document.getElementById('scrim');
 const toggleSide = on => { side.classList.toggle('on', on); scrim.classList.toggle('on', on); };
 document.getElementById('menuBtn').onclick = () => toggleSide(!side.classList.contains('on'));
@@ -1467,8 +833,10 @@ document.querySelectorAll('#auth .tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#auth .tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.getElementById('submit').textContent = b.dataset.t === 'login' ? '로그인' : '회원가입';
 });
-document.getElementById('submit').onclick = () => { document.getElementById('authMsg').textContent = '인증 서버가 아직 연결되지 않아 로그인할 수 없습니다.'; };
-let mainReady = false;
+document.getElementById('submit').onclick = () => {
+  document.getElementById('authMsg').textContent = '인증 서버가 아직 연결되지 않아 로그인할 수 없습니다.';
+};
+
 const CONCEPTS = [
   ['rgba(24,88,214,.28)', 'rgba(14,165,233,.20)', 'rgba(179,197,255,.15)'],
   ['rgba(0,101,145,.26)', 'rgba(57,184,253,.18)', 'rgba(137,206,255,.14)'],
@@ -1495,62 +863,44 @@ theme.onclick = () => {
     theme.textContent = toLight ? 'DARK' : 'LIGHT';
   }, 420);
 };
-</script>
 
-
-<script>
-window.ARCE_AI = async function(prompt, task = "general") {
-  try {
-    const response = await fetch("/api/gemini", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        prompt: prompt,
-        task: task
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.error || "AI 연결에 실패했습니다.");
-    }
-
-    return data.answer;
-
-  } catch (error) {
-    console.error("ARCE AI Error:", error);
-    throw error;
-  }
+/* ===== AI 연결 ===== */
+const aiEl = document.getElementById('ai');
+const setAiStatus = online => {
+  aiEl.textContent = 'AI ' + (online ? 'ONLINE' : 'OFFLINE');
+  aiEl.classList.toggle('online', online);
 };
-</script>
 
-<div id="arce-test-area" style="padding:20px;text-align:center;">
-  <button id="arce-test-btn">
-    ARCE AI 연결 테스트
-  </button>
-  <pre id="arce-test-result"></pre>
-</div>
-
-<script>
-document.getElementById("arce-test-btn")
-  .addEventListener("click", async function() {
-    const result = document.getElementById("arce-test-result");
-    result.textContent = "Gemini 응답 대기 중...";
-
-    try {
-      const answer = await window.ARCE_AI(
-        "ARCE 연결 테스트야. 정상 연결됐다면 OK라고 답해줘.",
-        "connection_test"
-      );
-
-      result.textContent = "연결 성공!\n\n" + answer;
-    } catch (error) {
-      result.textContent = "연결 실패: " + error.message;
-    }
+window.ARCE_AI = async function (prompt, task = 'general') {
+  const res = await fetch('/api/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt, task }),
   });
-</script>
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error(`서버 응답 오류 (HTTP ${res.status})`);
+  }
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'AI 연결에 실패했습니다.');
+  }
+  return data.answer;
+};
 
-</body></html>
+document.getElementById('arce-test-btn').addEventListener('click', async () => {
+  const result = document.getElementById('arce-test-result');
+  result.textContent = 'Gemini 응답 대기 중...';
+  try {
+    const answer = await window.ARCE_AI('ARCE 연결 테스트야. 정상 연결됐다면 OK라고 답해줘.', 'connection_test');
+    result.textContent = '연결 성공!\n\n' + answer;
+    setAiStatus(true);
+  } catch (error) {
+    result.textContent = '연결 실패: ' + error.message;
+    setAiStatus(false);
+  }
+});
+</script>
+</body>
+</html>
