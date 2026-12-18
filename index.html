@@ -634,9 +634,6 @@ const DIFFICULTY = [
   { name: 'IMP',  kids: leaves(1, 1) },
 ];
 
-const THEMES = ['ARCE Classic', 'Apple', 'Cyberpunk', 'AI Laboratory', 'OpenAI', 'Luxury Tech']
-  .map(name => ({ name }));
-
 const TREE = [
   { name: '시험 범위 분석', kids: [
     { name: '시험 범위 입력', kids: [
@@ -693,17 +690,6 @@ const TREE = [
   { name: 'AI 학습 지원', kids: [
     { name: '개념 질문' }, { name: '해설 요청' }, { name: '학습 방향 제안' },
   ]},
-  { name: '계정 및 설정', kids: [
-    { name: '로그인 및 회원가입', open: 'auth' },
-    { name: '나의 시험 기록', kids: [{ name: '시험 기록 목록' }, { name: '기록 상세' }] },
-    { name: '사용자별 학습 데이터 관리' },
-    { name: '데이터 내보내기' },
-    { name: '설정', kids: [
-      { name: '테마 선택', kids: THEMES },
-      { name: '알림 설정' },
-    ]},
-    { name: '고객 지원', kids: [{ name: '이용약관' }, { name: '개인정보처리방침' }] },
-  ]},
 ];
 
 // 사이드 메뉴 버튼 → 열 노드 경로
@@ -712,13 +698,10 @@ const MENU_PATHS = {
   create: ['시험 생성'],
   scope: ['시험 범위 분석'],
   study: ['학습 계획 및 실천'],
-  record: ['계정 및 설정', '나의 시험 기록'],
   perf: ['성적 및 실력 분석'],
-  settings: ['계정 및 설정', '설정'],
-  support: ['계정 및 설정', '고객 지원'],
 };
 
-// 1차 노드별 배경 색 (CONCEPTS 순환 사용)
+// 1차 노드별 배경 색 (순환 사용)
 const CONCEPTS = [
   ['rgba(24,88,214,.28)', 'rgba(14,165,233,.20)', 'rgba(179,197,255,.15)'],
   ['rgba(0,101,145,.26)', 'rgba(57,184,253,.18)', 'rgba(137,206,255,.14)'],
