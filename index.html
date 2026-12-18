@@ -1,205 +1,122 @@
-<!DOCTYPE html><html lang="ko" class="light scroll-smooth"><head>
+<!DOCTYPE html>
+<html lang="ko" class="light scroll-smooth">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ARCE — Precision AI Mindmap</title>
-  <meta name="claude:search" content="ARCE 웹사이트 인트로 애니메이션 및 애플 스타일 랜딩 페이지입니다. 중앙 로고 주변으로 메뉴 마인드맵이 순서대로 펼쳐집니다. 중앙의 A와 O는 각각 5초, 7.5초 주기로 회전하고 궤도 고리에는 빛이 흐릅니다.">
+  <meta name="claude:search" content="ARCE 웹사이트 인트로 애니메이션 및 애플 스타일 랜딩 페이지입니다. 중앙 로고 주변으로 메뉴 마인드맵이 순서대로 펼쳐집니다. 로그인 화면이 포함되어 있습니다.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config" data-stitch-original-src="5afb9154c796eb55===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#0071E3',
-        'primary-hover': '#0077ED',
-        'on-primary': '#FFFFFF',
-        'light-surface': '#FFFFFF',
-        'light-surface-container': '#F5F5F7',
-        'light-on-surface': '#1D1D1F',
-        'light-on-surface-variant': '#6E6E73',
-        'light-outline': '#E5E5EA',
-        'dark-surface': '#000000',
-        'dark-surface-container': '#141416',
-        'dark-on-surface': '#F5F5F7',
-        'dark-on-surface-variant': '#A1A1A6',
-        'dark-outline': '#2C2C2E',
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0071E3',
+            'primary-hover': '#0077ED',
+            'on-primary': '#FFFFFF',
+            'light-surface': '#FFFFFF',
+            'light-surface-container': '#F5F5F7',
+            'light-on-surface': '#1D1D1F',
+            'light-on-surface-variant': '#6E6E73',
+            'light-outline': '#E5E5EA',
+            'dark-surface': '#000000',
+            'dark-surface-container': '#141416',
+            'dark-on-surface': '#F5F5F7',
+            'dark-on-surface-variant': '#A1A1A6',
+            'dark-outline': '#2C2C2E',
+          },
+          borderRadius: {
+            'sm': '8px', 'DEFAULT': '12px', 'md': '16px', 'lg': '24px', 'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px',
+            'gutter-xl': '32px', 'section-sm': '64px', 'section-lg': '96px', 'section-xl': '128px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Noto Sans KR"', 'sans-serif'],
+            'body': ['"Noto Sans KR"', 'sans-serif'],
+            'label': ['"Noto Sans KR"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '1.1', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'headline-lg': ['48px', { lineHeight: '1.15', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'title-lg': ['22px', { lineHeight: '1.25', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'body-lg': ['19px', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '1.2', letterSpacing: '0em', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '1.3', letterSpacing: '0.02em', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '600' }],
+          },
+          transitionDuration: { 'scroll-reveal': '700ms', 'card-hover': '500ms', 'cta-state': '150ms' },
+          transitionTimingFunction: {
+            'scroll-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'card-hover': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+            'cta-state': 'ease-out',
+          },
+        },
       },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-sm': '64px',
-        'section-lg': '96px',
-        'section-xl': '128px',
-        'page-margin': '20px',
-      },
-      fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'headline': ['"Inter"', 'sans-serif'],
-        'title': ['"Noto Sans KR"', 'sans-serif'],
-        'body': ['"Noto Sans KR"', 'sans-serif'],
-        'label': ['"Noto Sans KR"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['64px', { lineHeight: '1.1', letterSpacing: '-0.025em', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.025em', fontWeight: '700' }],
-        'headline-lg': ['48px', { lineHeight: '1.15', letterSpacing: '-0.025em', fontWeight: '700' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'headline-md': ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'title-lg': ['22px', { lineHeight: '1.25', letterSpacing: '-0.015em', fontWeight: '600' }],
-        'body-lg': ['19px', { lineHeight: '1.5', letterSpacing: '-0.01em', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
-        'label-lg': ['15px', { lineHeight: '1.2', letterSpacing: '0em', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '1.3', letterSpacing: '0.02em', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'scroll-reveal': '700ms',
-        'card-hover': '500ms',
-        'cta-state': '150ms',
-      },
-      transitionDelay: {
-        'scroll-reveal': '0ms',
-        'card-hover': '0ms',
-        'cta-state': '0ms',
-      },
-      transitionTimingFunction: {
-        'scroll-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
-        'card-hover': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
-        'cta-state': 'ease-out',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
     [hidden] { display: none !important; }
 
-    /* =========================================================
-       1. 원본 ARCE 테마 변수 + 애플 스타일 라이트/다크 토큰
-       ========================================================= */
     :root {
-      --bg: #000000;
-      --surface: #141416;
-      --surface-elevated: #1D1D1F;
-      --fg: #F5F5F7;
-      --fg-muted: #A1A1A6;
-      --primary: #0071E3;
-      --primary-hover: #0077ED;
-      --on-primary: #FFFFFF;
-      --accent: #0071E3;
-      --border: rgba(255, 255, 255, 0.14);
-      --node-fill: #141416;
-      --node-stroke: rgba(245, 245, 247, 0.28);
-      --line-stroke: rgba(161, 161, 166, 0.45);
-      --orbit-glow: #0071E3;
-      --logo-stroke: #F5F5F7;
-      --top-bg: rgba(0, 0, 0, 0.72);
-      --drawer-bg: rgba(20, 20, 22, 0.96);
-      --scrim: rgba(0, 0, 0, 0.65);
-      --guide-ring: rgba(255, 255, 255, 0.12);
-      --c1: rgba(0, 113, 227, 0.20);
-      --c3: rgba(0, 119, 237, 0.12);
-      --c4: rgba(245, 245, 247, 0.08);
-      /* [MOTION] 시네마틱 기본 이징 */
+      --bg: #000000; --surface: #141416; --surface-elevated: #1D1D1F;
+      --fg: #F5F5F7; --fg-muted: #A1A1A6; --primary: #0071E3; --primary-hover: #0077ED;
+      --on-primary: #FFFFFF; --accent: #0071E3; --border: rgba(255, 255, 255, 0.14);
+      --node-fill: #141416; --node-stroke: rgba(245, 245, 247, 0.28); --line-stroke: rgba(161, 161, 166, 0.45);
+      --orbit-glow: #0071E3; --logo-stroke: #F5F5F7; --top-bg: rgba(0, 0, 0, 0.72);
+      --drawer-bg: rgba(20, 20, 22, 0.96); --scrim: rgba(0, 0, 0, 0.65); --guide-ring: rgba(255, 255, 255, 0.12);
+      --c1: rgba(0, 113, 227, 0.20); --c3: rgba(0, 119, 237, 0.12); --c4: rgba(245, 245, 247, 0.08);
       --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     html.light {
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --surface-elevated: #F5F5F7;
-      --fg: #1D1D1F;
-      --fg-muted: #6E6E73;
-      --primary: #0071E3;
-      --primary-hover: #0077ED;
-      --on-primary: #FFFFFF;
-      --accent: #0071E3;
-      --border: rgba(29, 29, 31, 0.10);
-      --node-fill: #FFFFFF;
-      --node-stroke: rgba(29, 29, 31, 0.14);
-      --line-stroke: rgba(110, 110, 115, 0.35);
-      --orbit-glow: #0071E3;
-      --logo-stroke: #1D1D1F;
-      --top-bg: rgba(255, 255, 255, 0.72);
-      --drawer-bg: rgba(255, 255, 255, 0.98);
-      --scrim: rgba(29, 29, 31, 0.28);
-      --guide-ring: rgba(29, 29, 31, 0.10);
-      --c1: rgba(0, 113, 227, 0.10);
-      --c3: rgba(0, 119, 237, 0.06);
-      --c4: rgba(29, 29, 31, 0.04);
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface-elevated: #F5F5F7;
+      --fg: #1D1D1F; --fg-muted: #6E6E73; --border: rgba(29, 29, 31, 0.10);
+      --node-fill: #FFFFFF; --node-stroke: rgba(29, 29, 31, 0.14); --line-stroke: rgba(110, 110, 115, 0.35);
+      --logo-stroke: #1D1D1F; --top-bg: rgba(255, 255, 255, 0.72); --drawer-bg: rgba(255, 255, 255, 0.98);
+      --scrim: rgba(29, 29, 31, 0.28); --guide-ring: rgba(29, 29, 31, 0.10);
+      --c1: rgba(0, 113, 227, 0.10); --c3: rgba(0, 119, 237, 0.06); --c4: rgba(29, 29, 31, 0.04);
     }
-
     @property --c1 { syntax: '<color>'; inherits: true; initial-value: rgba(0, 113, 227, 0.10); }
     @property --c3 { syntax: '<color>'; inherits: true; initial-value: rgba(0, 119, 237, 0.06); }
     @property --c4 { syntax: '<color>'; inherits: true; initial-value: rgba(29, 29, 31, 0.04); }
 
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Noto Sans KR', 'Inter', 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; min-height: 100%; background: var(--bg); color: var(--fg);
+      font-family: 'Noto Sans KR', 'Inter', sans-serif; overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease; -webkit-font-smoothing: antialiased;
     }
 
-    /* 스튜디오 분위기 조명 & 더스트 레이어 (원본 유지) */
-    #atmo, #atmo i, #dust {
-      position: fixed;
-      inset: -10%;
-      pointer-events: none;
-      z-index: 0;
-    }
+    #atmo, #atmo i, #dust { position: fixed; inset: -10%; pointer-events: none; z-index: 0; }
     #atmo {
-      inset: 0;
-      transition: --c1 1.2s ease, --c3 1.2s ease, --c4 1.2s ease;
+      inset: 0; transition: --c1 1.2s ease, --c3 1.2s ease, --c4 1.2s ease;
       background:
         radial-gradient(ellipse 65% 55% at 50% 48%, var(--c1), transparent 72%),
         radial-gradient(ellipse 75% 60% at 50% 105%, var(--c3), transparent 70%);
     }
-    #atmo i {
-      display: block;
-      inset: -10%;
-      background: radial-gradient(circle at 28% 58%, var(--c3), transparent 52%);
-      opacity: 0.7;
-    }
-    #atmo i + i {
-      background: radial-gradient(circle at 72% 36%, var(--c4), transparent 48%);
-    }
+    #atmo i { display: block; inset: -10%; background: radial-gradient(circle at 28% 58%, var(--c3), transparent 52%); opacity: 0.7; }
+    #atmo i + i { background: radial-gradient(circle at 72% 36%, var(--c4), transparent 48%); }
     #dust {
-      inset: 0;
-      opacity: 0.25;
+      inset: 0; opacity: 0.25;
       background-image:
         radial-gradient(1px 1px at 12% 22%, var(--primary), transparent),
         radial-gradient(1px 1px at 78% 14%, var(--accent), transparent),
@@ -209,133 +126,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     html.light #dust { opacity: 0.14; }
 
-    /* =========================================================
-       2. 초슬림 반투명 애플 스타일 상단 바 (#top)
-       ========================================================= */
     #top {
-      position: sticky;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 44px;
-      z-index: 25;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      background: var(--top-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      color: var(--fg);
-      /* [MOTION] 스크롤 임계값 전환 */
-      transition: background-color 320ms var(--ease-cine), border-color 320ms var(--ease-cine), backdrop-filter 320ms var(--ease-cine), -webkit-backdrop-filter 320ms var(--ease-cine);
+      position: sticky; left: 0; right: 0; top: 0; height: 44px; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+      background: var(--top-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); color: var(--fg);
+      transition: background-color 320ms var(--ease-cine), border-color 320ms var(--ease-cine);
     }
-    /* [MOTION] 맨 위에서는 투명, 스크롤하면 블러 + 경계선 등장 */
-    #top:not(.is-scrolled) {
-      background: transparent;
-      border-bottom-color: transparent;
-      -webkit-backdrop-filter: blur(0);
-      backdrop-filter: blur(0);
-    }
+    #top:not(.is-scrolled) { background: transparent; border-bottom-color: transparent; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
     #top button {
-      background: none;
-      border: 0;
-      color: var(--fg);
-      min-width: 36px;
-      min-height: 36px;
-      font: inherit;
-      cursor: pointer;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: none; border: 0; color: var(--fg); min-width: 36px; min-height: 36px; font: inherit;
+      cursor: pointer; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
     #top button:hover { background: var(--surface-elevated); }
-    #top .brand {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    #top .brand { display: flex; align-items: center; gap: 6px; }
     #svc {
-      display: none;
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: 'Red Hat Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--fg-muted);
-      white-space: nowrap;
-      max-width: 40vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: none; position: absolute; left: 50%; transform: translateX(-50%);
+      font-family: 'Red Hat Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--fg-muted); white-space: nowrap; max-width: 40vw; overflow: hidden; text-overflow: ellipsis;
     }
     @media (min-width: 640px) { #svc { display: block; } }
-
     #top .right { display: flex; align-items: center; gap: 6px; }
     #top .right button#authBtn {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 0 12px;
-      height: 28px;
-      min-height: 28px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 9999px;
+      font-size: 12px; font-weight: 500; padding: 0 12px; height: 28px; min-height: 28px;
+      border: 1px solid var(--border); background: var(--surface); border-radius: 9999px;
     }
 
-    /* AI 상태 표시 (원본 유지) */
     .ai {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--fg-muted);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 9999px;
+      border: 1px solid var(--border); background: var(--surface-elevated); color: var(--fg-muted);
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .ai::before {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--fg-muted);
-      transition: background-color 0.2s ease;
-    }
+    .ai::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--fg-muted); }
     .ai.online { color: var(--fg); }
     .ai.online::before { background: #0F766E; }
     .ai.offline { color: #B45309; border-color: rgba(180, 83, 9, 0.45); }
     .ai.offline::before { background: #B45309; }
     .ai.busy::before { background: var(--accent); animation: pulse 1s ease-in-out infinite; }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
     @media (max-width: 380px) { .ai { font-size: 10px; padding: 3px 7px; } }
 
-    /* =========================================================
-       3. 첫 화면(Hero) 타이포 · 메탈릭 그라데이션 · 시네마틱 오프닝
-       [MOTION] 80 / 200 / 320 / 440ms 스태거, 헤드라인 클립 리빌
-       ========================================================= */
     @keyframes cineHead {
       from { opacity: 0; transform: translateY(24px); clip-path: inset(0 0 100% 0); }
       to   { opacity: 1; transform: none; clip-path: inset(-0.25em -0.1em -0.25em -0.1em); }
     }
-    @keyframes cineRise   { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-    @keyframes cineFade   { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cineRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes cineFade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes cineVisual { from { transform: translateY(28px) scale(1.06); } to { transform: none; } }
-    @keyframes cineGlow   { from { opacity: .65; transform: scale(.94); } to { opacity: 1; transform: scale(1.08); } }
-    @keyframes cineIn     { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-    @keyframes cineSwap   { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes cineGlow { from { opacity: .65; transform: scale(.94); } to { opacity: 1; transform: scale(1.08); } }
+    @keyframes cineIn { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes cineSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
     .hero-stagger-1 { animation: cineHead 900ms var(--ease-cine) 80ms both; }
     .hero-stagger-2 { animation: cineRise 800ms var(--ease-cine) 200ms both; }
@@ -344,40 +186,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     .metallic-title {
       background: linear-gradient(180deg, #1D1D1F 0%, #3A3A3C 60%, #6E6E73 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     html:not(.light) .metallic-title {
       background: linear-gradient(180deg, #FFFFFF 0%, #D2D2D7 58%, #86868B 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
     .hero-studio-glow {
       background: radial-gradient(circle at 50% 48%, rgba(0, 113, 227, 0.12) 0%, rgba(0, 113, 227, 0.04) 40%, rgba(255, 255, 255, 0) 72%);
-      /* [MOTION] 조명 호흡 */
       animation: cineGlow 7s ease-in-out 1s infinite alternate;
     }
 
-    /* =========================================================
-       4. 중앙 로고 & 궤도 & 마인드맵 (#stage, 원본 애니메이션 유지)
-       ========================================================= */
-    #stage {
-      position: relative;
-      width: min(104vw, 640px);
-      height: min(104vw, 640px);
-      margin: 0 auto;
-      z-index: 1;
-    }
+    #stage { position: relative; width: min(104vw, 640px); height: min(104vw, 640px); margin: 0 auto; z-index: 1; }
     .layer, #logo, #map { position: absolute; inset: 0; width: 100%; height: 100%; }
     #logo {
-      perspective: 1200px;
-      opacity: 0;
-      transform: translateY(-6.75%) scale(1.35);
-      transition: opacity 0.35s ease-out, transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
-      pointer-events: none;
+      perspective: 1200px; opacity: 0; transform: translateY(-6.75%) scale(1.35);
+      transition: opacity 0.35s ease-out, transform 1.4s cubic-bezier(0.65, 0, 0.35, 1); pointer-events: none;
     }
     #logo.show { opacity: 1; }
     #logo.shrink { transform: translateY(0) scale(0.7); }
@@ -393,71 +217,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .flow { stroke-dasharray: 12 88; animation: flow 6s linear infinite paused; }
     @keyframes flow { to { stroke-dashoffset: -100; } }
     .live .A, .live .O, .live .flow { animation-play-state: running; }
-
-    /* 가이드 원 */
     #guide { transition: opacity 0.4s ease; }
 
-    /* 마인드맵 노드 & 선 (원본 유지 + 애플 스타일 그림자) */
     .br { transition: opacity 0.5s ease; }
     .br .ln {
-      fill: none;
-      stroke: var(--line-stroke);
-      stroke-width: 2;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
+      fill: none; stroke: var(--line-stroke); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1;
       transition: stroke-dashoffset 0.6s ease, stroke 0.2s ease;
     }
     .br.draw .ln { stroke-dashoffset: 0; animation: drawLn 0.6s ease-in-out both; }
     @keyframes drawLn { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     .br .nd {
-      opacity: 0;
-      transform: scale(0.6);
-      transform-box: fill-box;
-      transform-origin: center;
-      cursor: pointer;
+      opacity: 0; transform: scale(0.6); transform-box: fill-box; transform-origin: center; cursor: pointer;
       transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .br.pop .nd { opacity: 1; transform: scale(1); }
     .nd rect {
-      fill: var(--node-fill);
-      stroke: var(--node-stroke);
-      stroke-width: 1.5;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
-      transition: fill 0.15s ease, stroke 0.15s ease;
+      fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1.5;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06)); transition: fill 0.15s ease, stroke 0.15s ease;
     }
-    .nd:hover rect {
-      stroke: var(--primary);
-      fill: var(--surface-elevated);
-    }
+    .nd:hover rect { stroke: var(--primary); fill: var(--surface-elevated); }
     .nd text {
-      fill: var(--fg);
-      font-family: 'Noto Sans KR', 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 20px;
-      letter-spacing: -0.01em;
-      pointer-events: none;
+      fill: var(--fg); font-family: 'Noto Sans KR', 'Inter', sans-serif; font-weight: 600;
+      font-size: 20px; letter-spacing: -0.01em; pointer-events: none;
     }
     .busy .nd { pointer-events: none; }
-    /* [MOTION] 노드 press */
     .br.pop .nd:active { transform: scale(.96); }
 
-    /* 뒤로가기 & 테마 버튼 (원본 유지) */
     #back2 {
-      position: fixed;
-      left: 16px;
-      top: 58px;
-      z-index: 20;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      color: var(--fg);
-      font-size: 18px;
-      width: 40px;
-      height: 40px;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: fixed; left: 16px; top: 58px; z-index: 20; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 9999px; color: var(--fg); font-size: 18px;
+      width: 40px; height: 40px; cursor: pointer; display: none; align-items: center; justify-content: center;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     #back2:hover { border-color: var(--primary); background: var(--surface-elevated); }
@@ -465,297 +254,149 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     #panel.on ~ #back2 { display: none; }
 
     #theme {
-      position: fixed;
-      right: 16px;
-      top: 58px;
-      z-index: 21;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      color: var(--fg);
-      padding: 6px 12px;
-      font-family: 'Red Hat Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      display: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      position: fixed; right: 16px; top: 58px; z-index: 21; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 9999px; color: var(--fg); padding: 6px 12px;
+      font-family: 'Red Hat Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      cursor: pointer; display: none; transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     #theme:hover { border-color: var(--primary); background: var(--surface-elevated); }
     body.b #theme { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* 상세 패널 (#panel, 원본 유지) */
     #panel {
-      position: fixed;
-      inset: 0;
-      z-index: 42;
-      background: var(--bg);
-      color: var(--fg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      position: fixed; inset: 0; z-index: 42; background: var(--bg); color: var(--fg);
+      display: flex; flex-direction: column; align-items: center;
       padding: calc(env(safe-area-inset-top, 0px) + 76px) 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-      overflow-y: auto;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease; overflow-y: auto;
     }
     #panel.on { opacity: 1; pointer-events: auto; }
     #panel .bar {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Inter', 'Noto Sans KR', sans-serif;
-      font-weight: 700;
-      font-size: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      width: 100%; max-width: 480px; display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Inter', 'Noto Sans KR', sans-serif; font-weight: 700; font-size: 18px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
     #panel .bar button {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--fg);
-      width: 36px;
-      height: 36px;
-      border-radius: 9999px;
-      font-size: 16px;
-      cursor: pointer;
+      background: var(--surface-elevated); border: 1px solid var(--border); color: var(--fg);
+      width: 36px; height: 36px; border-radius: 9999px; font-size: 16px; cursor: pointer;
     }
     #detail {
-      margin-top: 28px;
-      width: 100%;
-      max-width: 480px;
-      padding: 28px;
-      border-radius: 24px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
+      margin-top: 28px; width: 100%; max-width: 480px; padding: 28px; border-radius: 24px;
+      background: var(--surface-elevated); border: 1px solid var(--border);
     }
     #detail h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
     #detail p { color: var(--fg-muted); font-size: 15px; margin: 0; line-height: 1.6; }
+    #panel #detail, #panel .bar { opacity: 0; transform: translateY(20px); transition: opacity 320ms var(--ease-cine), transform 420ms var(--ease-cine); }
+    #panel.on #detail, #panel.on .bar { opacity: 1; transform: none; }
+    #panel.on #detail { transition-delay: 60ms; }
 
-    /* 사이드 메뉴 (#side, 원본 유지) */
     #side {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: min(78vw, 300px);
-      z-index: 40;
-      background: var(--drawer-bg);
-      backdrop-filter: blur(20px);
-      border-right: 1px solid var(--border);
-      transform: translateX(-102%);
-      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-      padding: 68px 14px 24px;
-      color: var(--fg);
+      position: fixed; top: 0; bottom: 0; left: 0; width: min(78vw, 300px); z-index: 40;
+      background: var(--drawer-bg); backdrop-filter: blur(20px); border-right: 1px solid var(--border);
+      transform: translateX(-102%); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      padding: 68px 14px 24px; color: var(--fg);
     }
     #side.on { transform: none; }
     #side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
     #side button {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: 0;
-      color: var(--fg);
-      min-height: 44px;
-      font: 500 15px 'Noto Sans KR', sans-serif;
-      padding: 0 14px;
-      border-radius: 12px;
-      cursor: pointer;
+      width: 100%; text-align: left; background: none; border: 0; color: var(--fg); min-height: 44px;
+      font: 500 15px 'Noto Sans KR', sans-serif; padding: 0 14px; border-radius: 12px; cursor: pointer;
       transition: background-color 0.15s ease;
     }
     #side button:hover { background: var(--surface-elevated); }
     #scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 35;
-      background: var(--scrim);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      position: fixed; inset: 0; z-index: 35; background: var(--scrim); opacity: 0;
+      pointer-events: none; transition: opacity 0.3s ease;
     }
     #scrim.on { opacity: 1; pointer-events: auto; }
 
-    /* 로그인 모달 (#auth, 원본 유지) */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--scrim);
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+    /* 로그인 화면 (#loginPage): 해시 #login 일 때 전체 화면으로 표시 */
+    #loginPage {
+      position: fixed; inset: 0; z-index: 46; background: var(--bg); color: var(--fg);
+      display: flex; align-items: center; justify-content: center; overflow-y: auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 64px) 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
+      opacity: 0; transition: opacity 0.3s ease;
     }
-    .modal.on { opacity: 1; pointer-events: auto; }
-    .modal .card {
-      width: min(90vw, 360px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      color: var(--fg);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.14);
+    #loginPage.on { opacity: 1; }
+    #loginPage[hidden] { display: none; }
+    #loginBack {
+      position: fixed; left: 16px; top: 58px; z-index: 47; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 9999px; color: var(--fg); font-size: 18px;
+      width: 40px; height: 40px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .modal input {
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--fg);
-      padding: 0 14px;
-      font-size: 14px;
+    #loginBack:hover { border-color: var(--primary); background: var(--surface-elevated); }
+    .login-card {
+      width: 100%; max-width: 380px; padding: 32px 24px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 24px;
+      animation: cineIn 420ms var(--ease-cine) both;
     }
-    .modal button {
-      min-height: 42px;
-      border-radius: 9999px;
-      border: 1px solid var(--border);
-      background: var(--primary);
-      color: var(--on-primary);
-      font: 600 14px 'Noto Sans KR', sans-serif;
-      cursor: pointer;
+    .login-brand { display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 18px 'Inter', sans-serif; margin-bottom: 24px; }
+    .login-card h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+    .login-sub { margin: 0 0 24px; font-size: 14px; color: var(--fg-muted); text-align: center; }
+    .login-card label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--fg-muted); }
+    .login-card input[type="text"], .login-card input[type="password"] {
+      width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-elevated); color: var(--fg); font: 16px 'Noto Sans KR', sans-serif;
     }
-    .modal #authClose {
-      background: var(--surface-elevated);
-      color: var(--fg);
+    .login-card input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 113, 227, .18); }
+    .login-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 14px; }
+    .login-row .remember { display: flex; align-items: center; gap: 6px; color: var(--fg); cursor: pointer; margin: 0; }
+    .login-card a { color: var(--primary); text-decoration: none; }
+    .login-card a:hover { text-decoration: underline; }
+    #submitBtn {
+      width: 100%; height: 50px; margin-top: 22px; border: 0; border-radius: 9999px; background: var(--primary);
+      color: var(--on-primary); font: 600 16px 'Noto Sans KR', sans-serif; cursor: pointer;
+      transition: background-color .15s ease, opacity .15s ease, transform 320ms var(--ease-cine);
     }
-    .modal .tabs { display: flex; gap: 6px; padding: 4px; background: var(--surface-elevated); border-radius: 9999px; border: 1px solid var(--border); }
-    .modal .tabs button { flex: 1; background: none; border: 0; color: var(--fg-muted); min-height: 36px; border-radius: 9999px; }
-    .modal .tabs button.on { background: var(--surface); color: var(--fg); border: 1px solid var(--border); }
-    .modal #authMsg { margin: 0; font-size: 12px; color: var(--fg-muted); min-height: 1.2em; }
+    #submitBtn:hover { background: var(--primary-hover); }
+    #submitBtn:active { transform: scale(.98); }
+    #submitBtn:disabled { opacity: .5; cursor: default; }
+    #loginMsg { min-height: 20px; margin: 14px 0 0; font-size: 13px; text-align: center; color: #B45309; }
+    html:not(.light) #loginMsg { color: #F59E0B; }
+    .login-foot { margin-top: 20px; font-size: 14px; color: var(--fg-muted); text-align: center; }
+    .login-foot span { margin-left: 8px; color: var(--fg-muted); opacity: .7; }
 
     #wipe { position: fixed; inset: 0; z-index: 30; pointer-events: none; transform: translateX(-100%); }
     #wipe.go { animation: wipe 0.85s ease-in-out forwards; }
-    @keyframes wipe {
-      0% { transform: translateX(-100%); }
-      50% { transform: translateX(0); }
-      100% { transform: translateX(100%); }
-    }
+    @keyframes wipe { 0% { transform: translateX(-100%); } 50% { transform: translateX(0); } 100% { transform: translateX(100%); } }
 
-    /* Scrollytelling reveal */
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.reveal-pending {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 1; transform: translateY(0); transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.reveal-pending { opacity: 0; transform: translateY(24px); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    @media (prefers-reduced-motion: reduce) {
-      #atmo i, #dust, .A, .O, .flow, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .reveal {
-        animation: none;
-        transition: none;
-        opacity: 1;
-        transform: none;
-      }
-      .ai.busy::before { animation: none; }
-    }
-
-    /* =========================================================
-       [MOTION] 5. 스크롤 연동 · 촉각 인터랙션 · 레이아웃 전환
-       ========================================================= */
-
-    /* 5-1. Hero 패럴랙스 (JS가 #hero 에 --p: 0~1 주입) */
-    #hero > div:first-child {
-      translate: 0 calc(var(--p, 0) * -36px);
-      opacity: calc(1 - var(--p, 0) * 0.85);
-      will-change: translate, opacity;
-    }
-    #hero > .hero-stagger-4 {
-      translate: 0 calc(var(--p, 0) * 56px);
-      scale: calc(1 - var(--p, 0) * 0.07);
-      will-change: translate, scale;
-    }
+    #hero > div:first-child { translate: 0 calc(var(--p, 0) * -36px); opacity: calc(1 - var(--p, 0) * 0.85); will-change: translate, opacity; }
+    #hero > .hero-stagger-4 { translate: 0 calc(var(--p, 0) * 56px); scale: calc(1 - var(--p, 0) * 0.07); will-change: translate, scale; }
     #stage { opacity: calc(1 - var(--p, 0) * 0.6); }
-
-    /* 이미지 미세 패럴랙스 (JS가 --py 주입) */
     #engine img, #showcase img { scale: 1.12; translate: 0 var(--py, 0px); }
-
-    /* 5-2. 섹션 reveal (850ms, 등장 후 settled 로 hover 전환 450ms) */
-    main .reveal {
-      transition: opacity 850ms var(--ease-cine), transform 850ms var(--ease-cine);
-    }
-    main .reveal.settled {
-      transition: opacity 850ms var(--ease-cine), transform 450ms var(--ease-cine), box-shadow 450ms var(--ease-cine);
-    }
-
-    /* 5-3. 버튼 / 카드 촉각 */
-    main [data-component-type="button"], #top button, #side button,
-    .modal button, #back2, #theme {
+    main .reveal { transition: opacity 850ms var(--ease-cine), transform 850ms var(--ease-cine); }
+    main .reveal.settled { transition: opacity 850ms var(--ease-cine), transform 450ms var(--ease-cine), box-shadow 450ms var(--ease-cine); }
+    main [data-component-type="button"], #top button, #side button, #back2, #theme, #loginBack {
       transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out,
                   transform 320ms var(--ease-cine), box-shadow 320ms var(--ease-cine);
     }
     @media (hover: hover) {
       main [data-component-type="button"]:hover { transform: translateY(-1px); }
       main [data-component-variant="primary"]:hover { box-shadow: 0 10px 24px -10px rgba(0, 113, 227, .55); }
-      main .reveal.is-visible:hover[class*="hover:scale"] { transform: scale(1.02); }
-      main .reveal.is-visible[data-component-type="card"]:hover {
-        transform: translateY(-4px) scale(1.012);
-        box-shadow: 0 22px 44px -16px rgba(0, 0, 0, .22);
-      }
+      main .reveal.is-visible[data-component-type="card"]:hover { transform: translateY(-4px) scale(1.012); box-shadow: 0 22px 44px -16px rgba(0, 0, 0, .22); }
     }
-    main [data-component-type="button"]:active,
-    .modal button:active, #back2:active, #theme:active { transform: scale(.97); box-shadow: none; }
+    main [data-component-type="button"]:active, #back2:active, #theme:active, #loginBack:active { transform: scale(.97); box-shadow: none; }
     #top button:active { transform: scale(.94); }
     main .reveal.is-visible[data-component-type="card"]:active { transform: scale(.985); }
-
-    /* 5-4. 모달 / 패널 / 버튼 등장 전환 */
-    .modal .card {
-      opacity: 0;
-      transform: translateY(16px) scale(.97);
-      transition: opacity 280ms var(--ease-cine), transform 320ms var(--ease-cine);
-    }
-    .modal.on .card { opacity: 1; transform: none; }
-
-    #panel #detail, #panel .bar {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 320ms var(--ease-cine), transform 420ms var(--ease-cine);
-    }
-    #panel.on #detail, #panel.on .bar { opacity: 1; transform: none; }
-    #panel.on #detail { transition-delay: 60ms; }
-
     body.exp #back2 { animation: cineIn 320ms var(--ease-cine) both; }
-    body.b #theme   { animation: cineIn 320ms var(--ease-cine) both; }
-    .swap { animation: cineSwap 240ms var(--ease-cine) both; }
+    body.b #theme { animation: cineIn 320ms var(--ease-cine) both; }
 
-    /* 5-5. 접근성: 모션 축소 폴백 (반드시 마지막) */
     @media (prefers-reduced-motion: reduce) {
-      .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4 {
-        animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important;
+      #atmo i, #dust, .A, .O, .flow, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .reveal, .login-card {
+        animation: none; transition: none; opacity: 1; transform: none;
       }
+      .ai.busy::before { animation: none; }
       .hero-studio-glow { animation: none; }
-      #hero > div:first-child, #hero > .hero-stagger-4, #stage {
-        translate: none !important; scale: none !important; opacity: 1 !important;
-      }
+      #hero > div:first-child, #hero > .hero-stagger-4, #stage { translate: none !important; scale: none !important; opacity: 1 !important; }
       #engine img, #showcase img { scale: none; translate: none; }
       main .reveal, main .reveal.settled { transition: none; }
-      #top, main [data-component-type="button"], #top button, #side button,
-      .modal button, #back2, #theme { transition: none; }
-      main [data-component-type]:hover, main [data-component-type]:active { transform: none !important; }
-      .modal .card, #panel #detail, #panel .bar { transform: none !important; transition: opacity 200ms linear; }
-      body.exp #back2, body.b #theme, .swap { animation: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 초슬림 애플 스타일 헤더 (원본 #menuBtn, .brand, #svc, #ai, #authBtn 전부 유지) -->
   <header id="top">
     <button id="menuBtn" aria-label="메뉴">≡</button>
     <div class="brand">
@@ -763,7 +404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" stroke-opacity="0.35"></circle>
         <path d="M9 21L16 10L23 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
-      <span data-design-text-token="label-sm" class="font-label text-label-sm">ARCE</span>
+      <span class="font-label text-label-sm">ARCE</span>
     </div>
     <div id="svc">MIND MAP</div>
     <div class="right">
@@ -772,7 +413,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <!-- 사이드 메뉴 (#side, 원본 유지) -->
   <nav id="side" aria-label="사이드 메뉴">
     <ul>
       <li><button data-m="home">홈</button></li>
@@ -784,47 +424,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </nav>
   <div id="scrim"></div>
 
-  <!-- 로그인 / 회원가입 모달 (#auth, 원본 유지) -->
-  <div id="auth" class="modal">
-    <div class="card">
-      <div class="tabs">
-        <button data-t="login" class="on">로그인</button>
-        <button data-t="signup">회원가입</button>
+  <!-- 로그인 화면: 모달 대신 전체 화면으로 표시 (#login 해시) -->
+  <div id="loginPage" hidden>
+    <button id="loginBack" aria-label="뒤로">←</button>
+    <main class="login-card">
+      <div class="login-brand">
+        <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="#0071E3" stroke-width="2" stroke-opacity=".35"></circle>
+          <path d="M9 21L16 10L23 21" stroke="#0071E3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        ARCE
       </div>
-      <input id="em" type="email" placeholder="이메일">
-      <input id="pw" type="password" placeholder="비밀번호">
-      <button id="submit">로그인</button>
-      <p id="authMsg"></p>
-      <button id="authClose">닫기</button>
-    </div>
+      <h1>로그인</h1>
+      <p class="login-sub">하나의 계정으로 ARCE의 모든 기능을 이용하세요.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="identifier">아이디 또는 이메일</label>
+        <input id="identifier" name="identifier" type="text" autocomplete="username" required>
+
+        <label for="password">비밀번호</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <div class="login-row">
+          <label class="remember" for="remember">
+            <input id="remember" name="remember" type="checkbox"> 로그인 유지
+          </label>
+          <a href="#forgot">비밀번호 찾기</a>
+        </div>
+
+        <button id="submitBtn" type="submit">로그인</button>
+        <p id="loginMsg" role="alert"></p>
+      </form>
+
+      <p class="login-foot">계정이 없으신가요?<span>회원가입 준비 중</span></p>
+    </main>
   </div>
 
-  <!-- 원본 분위기 레이어 -->
   <div id="atmo"><i></i><i></i></div>
   <div id="dust"></div>
 
   <main class="relative z-10">
-    <!-- =========================================================
-         1. HERO SECTION (100vh, 마인드맵 중심 + 메탈릭 타이포 + 2개 CTA + 시네마틱 오프닝)
-         ========================================================= -->
-    <section id="hero" class="relative min-h-[884px] bg-light-surface flex flex-col items-center justify-center gap-gutter-md md:gap-gutter-lg px-page-margin pt-gutter-lg pb-0 overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 1. HERO -->
+    <section id="hero" class="relative min-h-[884px] bg-light-surface flex flex-col items-center justify-center gap-gutter-md md:gap-gutter-lg px-page-margin pt-gutter-lg pb-0 overflow-hidden">
       <div class="relative z-10 max-w-[960px] w-full mx-auto flex flex-col items-center text-center gap-gutter-sm md:gap-gutter-md pt-gutter-sm">
-        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="hero-stagger-1 metallic-title font-display font-extrabold text-display-lg-mobile sm:text-display-lg lg:text-[80px] text-balance">생각의 궤도를 그리다.</h1>
-
-        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="hero-stagger-2 font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">시험 범위 분석부터 취약점 진단까지, 하나의 정밀한 마인드맵으로.</p>
-
+        <h1 class="hero-stagger-1 metallic-title font-display font-extrabold text-display-lg-mobile sm:text-display-lg lg:text-[80px] text-balance">생각의 궤도를 그리다.</h1>
+        <p class="hero-stagger-2 font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">시험 범위 분석부터 취약점 진단까지, 하나의 정밀한 마인드맵으로.</p>
         <div class="hero-stagger-3 flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
-          <button id="heroStartBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">시작하기</span>
+          <button id="heroStartBtn" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
+            <span class="font-label text-label-lg">시작하기</span>
           </button>
-          <a href="#engine" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs rounded-full text-primary hover:text-primary-hover px-gutter-md py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">더 알아보기</span>
+          <a href="#engine" data-component-type="button" class="inline-flex items-center gap-gutter-xs rounded-full text-primary hover:text-primary-hover px-gutter-md py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
+            <span class="font-label text-label-lg">더 알아보기</span>
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
           </a>
         </div>
       </div>
 
-      <!-- Edge-to-Edge Floating Mindmap Stage (원본 #stage, #map, #logo 그대로 래핑) -->
       <div class="hero-stagger-4 relative z-10 w-full flex items-center justify-center -mb-8 md:-mb-12">
         <div class="hero-studio-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
         <div id="stage">
@@ -878,112 +533,94 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- =========================================================
-         2. DARK MODE INVERSION SECTION (Deep Black #000000)
-         ========================================================= -->
-    <section id="engine" class="min-h-[884px] bg-dark-surface text-dark-on-surface flex flex-col items-center justify-center px-page-margin py-section-lg md:py-section-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 2. ENGINE -->
+    <section id="engine" class="min-h-[884px] bg-dark-surface text-dark-on-surface flex flex-col items-center justify-center px-page-margin py-section-lg md:py-section-xl">
       <div class="max-w-[1080px] w-full mx-auto flex flex-col items-center text-center gap-gutter-xl">
         <div class="reveal flex flex-col items-center gap-gutter-md">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">ORBITAL ENGINE</span>
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">압도적 정밀함의 시작.</h2>
-          <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">중심을 가르는 궤도 알고리즘이 25개 영역과 6단계 난이도를 실시간으로 연결합니다.</p>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">ORBITAL ENGINE</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">압도적 정밀함의 시작.</h2>
+          <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">중심을 가르는 궤도 알고리즘이 25개 영역과 6단계 난이도를 실시간으로 연결합니다.</p>
         </div>
-
         <div class="reveal w-full max-w-[920px] rounded-lg overflow-hidden bg-dark-surface-container">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxNIrWh09TmC9xx65yghV6OGyjBoveGo1bLlznFEmsfnKWKazP5o8n6IYKOQn0ZUaB1U_lpz43TZBC54A5aLA_1xpjQJAXZ_Fb6KUFZayZveW6psVnocQzBXnfXnNXwUMaSnQ8W4NIKpLgKgMWLoVRav7C_N3Zz0mghvp-6vK6pOGQm6NcEzxt5Av8xe89_tJi4gI0MsWgyiBtznWPpcJ-yNuJLMhFOhbsprij1w1ML71f7sWFcWSItDpMFA" alt="ARCE 오비탈 AI 코어 엔진 비주얼" class="w-full aspect-video object-cover block opacity-90 transition-transform duration-card-hover ease-card-hover hover:scale-[1.02]" data-stitch-original-src="687964ac696cb627===../../images/dark_orbit_engine.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxNIrWh09TmC9xx65yghV6OGyjBoveGo1bLlznFEmsfnKWKazP5o8n6IYKOQn0ZUaB1U_lpz43TZBC54A5aLA_1xpjQJAXZ_Fb6KUFZayZveW6psVnocQzBXnfXnNXwUMaSnQ8W4NIKpLgKgMWLoVRav7C_N3Zz0mghvp-6vK6pOGQm6NcEzxt5Av8xe89_tJi4gI0MsWgyiBtznWPpcJ-yNuJLMhFOhbsprij1w1ML71f7sWFcWSItDpMFA" alt="ARCE 오비탈 AI 코어 엔진 비주얼" class="w-full aspect-video object-cover block opacity-90 transition-transform duration-card-hover ease-card-hover hover:scale-[1.02]">
         </div>
-
         <div class="reveal grid grid-cols-3 gap-gutter-lg md:gap-gutter-xl w-full max-w-[720px] pt-gutter-md">
           <div class="flex flex-col items-center gap-gutter-xs">
-            <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface tabular-nums">7</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">핵심 학습 축</span>
+            <span class="font-display text-headline-md text-dark-on-surface tabular-nums">7</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">핵심 학습 축</span>
           </div>
           <div class="flex flex-col items-center gap-gutter-xs">
-            <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface tabular-nums">25</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">영역별 시험</span>
+            <span class="font-display text-headline-md text-dark-on-surface tabular-nums">25</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">영역별 시험</span>
           </div>
           <div class="flex flex-col items-center gap-gutter-xs">
-            <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface tabular-nums">6</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">정밀 난이도</span>
+            <span class="font-display text-headline-md text-dark-on-surface tabular-nums">6</span>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">정밀 난이도</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         3. BENTO GRID SECTION (Soft Gray #F5F5F7, Borderless Cards)
-         ========================================================= -->
+    <!-- 3. BENTO -->
     <section id="bento" class="bg-light-surface-container px-page-margin py-section-lg md:py-section-xl">
       <div class="max-w-[1080px] mx-auto flex flex-col gap-gutter-xl">
         <div class="reveal flex flex-col items-center text-center gap-gutter-md">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">CAPABILITIES</span>
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">학습의 모든 순간.</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">CAPABILITIES</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">학습의 모든 순간.</h2>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal md:col-span-2 rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
+          <article data-component-type="card" class="reveal md:col-span-2 rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
             <header class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">SCOPE ANALYSIS</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">출제 범위, 한눈에.</h3>
+              <span class="font-mono text-mono-sm text-primary">SCOPE ANALYSIS</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">출제 범위, 한눈에.</h3>
             </header>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              직접 입력이나 파일 업로드만으로 핵심 개념을 정리하고 단원별 중요도와 출제 빈도를 즉시 구조화합니다.
-            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">직접 입력이나 파일 업로드만으로 핵심 개념을 정리하고 단원별 중요도와 출제 빈도를 즉시 구조화합니다.</p>
             <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm">
               <div class="rounded-md bg-light-surface-container p-gutter-md flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">핵심 개념</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">98.4%</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">핵심 개념</span>
+                <span class="font-label text-label-lg text-light-on-surface tabular-nums">98.4%</span>
               </div>
               <div class="rounded-md bg-light-surface-container p-gutter-md flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">출제 빈도</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">상위 예측</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">출제 빈도</span>
+                <span class="font-label text-label-lg text-light-on-surface">상위 예측</span>
               </div>
               <div class="rounded-md bg-light-surface-container p-gutter-md flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">단원 비중</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">자동 정렬</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">단원 비중</span>
+                <span class="font-label text-label-lg text-light-on-surface">자동 정렬</span>
               </div>
             </div>
           </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
+          <article data-component-type="card" class="reveal rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
             <header class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">EXAM ENGINE</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">나만의 실전 모의고사.</h3>
+              <span class="font-mono text-mono-sm text-primary">EXAM ENGINE</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">나만의 실전 모의고사.</h3>
             </header>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              6단계 난이도와 최대 30문항 그룹 구성으로 실제 시험과 동일한 호흡을 훈련합니다.
-            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant">6단계 난이도와 최대 30문항 그룹 구성으로 실제 시험과 동일한 호흡을 훈련합니다.</p>
             <div class="flex flex-wrap gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">FDN</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">STD</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">ADV</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">MSTR</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">GM</span>
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary">IMP</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">FDN</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">STD</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">ADV</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">MSTR</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">GM</span>
+              <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary">IMP</span>
             </div>
           </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
+          <article data-component-type="card" class="reveal rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
             <header class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">DIAGNOSTICS</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">약점을 정확히 겨냥.</h3>
+              <span class="font-mono text-mono-sm text-primary">DIAGNOSTICS</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">약점을 정확히 겨냥.</h3>
             </header>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
-              단순 채점을 넘어 논리적, 분석적, 창의적 사고력까지 5가지 지표로 오답 원인을 해부합니다.
-            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance">단순 채점을 넘어 논리적, 분석적, 창의적 사고력까지 5가지 지표로 오답 원인을 해부합니다.</p>
           </article>
-
-          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="reveal md:col-span-2 rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
+          <article data-component-type="card" class="reveal md:col-span-2 rounded-lg bg-light-surface p-gutter-xl shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02] flex flex-col justify-between gap-gutter-lg h-full">
             <header class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ADAPTIVE GROWTH</span>
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">흔들리지 않는 루틴, 증명되는 성장.</h3>
+              <span class="font-mono text-mono-sm text-primary">ADAPTIVE GROWTH</span>
+              <h3 class="font-title text-title-lg text-light-on-surface">흔들리지 않는 루틴, 증명되는 성장.</h3>
             </header>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
-              오늘의 과제부터 예습과 오답 복습, 성적 추이 분석과 실시간 AI 학습 지원까지 끊김 없이 이어집니다.
-            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">오늘의 과제부터 예습과 오답 복습, 성적 추이 분석과 실시간 AI 학습 지원까지 끊김 없이 이어집니다.</p>
             <footer>
-              <a href="#hero" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover font-label text-label-lg transition-colors duration-cta-state">
-                <span data-design-text-token="label-lg">마인드맵에서 직접 확인하기</span>
+              <a href="#hero" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-hover font-label text-label-lg transition-colors duration-cta-state">
+                <span>마인드맵에서 직접 확인하기</span>
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
               </a>
             </footer>
@@ -992,46 +629,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- =========================================================
-         4. SEAMLESS WORKSPACE SHOWCASE (Pure White #FFFFFF)
-         ========================================================= -->
-    <section id="showcase" class="min-h-[884px] bg-light-surface flex flex-col items-center justify-center px-page-margin py-section-lg md:py-section-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 4. SHOWCASE -->
+    <section id="showcase" class="min-h-[884px] bg-light-surface flex flex-col items-center justify-center px-page-margin py-section-lg md:py-section-xl">
       <div class="max-w-[1080px] w-full mx-auto flex flex-col items-center gap-gutter-xl">
         <div class="reveal flex flex-col items-center text-center gap-gutter-md">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">SEAMLESS WORKSPACE</span>
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">모든 화면에서, 하나의 궤도.</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">모바일과 데스크톱 어디서든 끊김 없이 이어지는 마인드맵 인터페이스를 경험하세요.</p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">SEAMLESS WORKSPACE</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">모든 화면에서, 하나의 궤도.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">모바일과 데스크톱 어디서든 끊김 없이 이어지는 마인드맵 인터페이스를 경험하세요.</p>
         </div>
-
         <div class="reveal w-full max-w-[960px] rounded-lg overflow-hidden shadow-sm transition-transform duration-card-hover ease-card-hover hover:scale-[1.02]">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTtTjMyXVJoMrBLIs90yqa4BTw5lUL7in1NMxO0v2_I0Cpn5xhaDtB3Lfop_FJJLxNkAEkpyRsLEF62yxTU7L2rCZu__xGcvXZeKaJH18zmctY9k56vK4XM0l2nuF2WpcBaEEYiAD6Y8Q3oSTWgM__ndy7BSm6aLx_KVLPYhSq-vUHcew_c9r3YS9WEWIxARJ7mzUerKj22E4jWRagGWiKuKyuaxD5a2ICWq7dfksomwkZKF2uD3SOgYD_5BU" alt="ARCE 정밀 AI 마인드맵 디스플레이 쇼케이스" class="w-full aspect-video object-cover block" data-stitch-original-src="de7342bb7a65b0c9===../../images/hero_arce_showcase.jpg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTtTjMyXVJoMrBLIs90yqa4BTw5lUL7in1NMxO0v2_I0Cpn5xhaDtB3Lfop_FJJLxNkAEkpyRsLEF62yxTU7L2rCZu__xGcvXZeKaJH18zmctY9k56vK4XM0l2nuF2WpcBaEEYiAD6Y8Q3oSTWgM__ndy7BSm6aLx_KVLPYhSq-vUHcew_c9r3YS9WEWIxARJ7mzUerKj22E4jWRagGWiKuKyuaxD5a2ICWq7dfksomwkZKF2uD3SOgYD_5BU" alt="ARCE 정밀 AI 마인드맵 디스플레이 쇼케이스" class="w-full aspect-video object-cover block">
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         5. BOTTOM CTA (Pure White #FFFFFF)
-         ========================================================= -->
+    <!-- 5. BOTTOM CTA -->
     <section class="bg-light-surface px-page-margin py-section-lg md:py-section-xl">
       <div class="max-w-[720px] mx-auto flex flex-col items-center text-center gap-gutter-lg reveal">
-        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">이제, 시작할 시간.</h2>
-        <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">더 적은 시간으로 더 깊은 이해에 도달하세요.</p>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">이제, 시작할 시간.</h2>
+        <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">더 적은 시간으로 더 깊은 이해에 도달하세요.</p>
         <div class="flex flex-wrap items-center justify-center gap-gutter-md">
-          <button id="bottomStartBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">ARCE 시작하기</span>
+          <button id="bottomStartBtn" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
+            <span class="font-label text-label-lg">ARCE 시작하기</span>
           </button>
-          <a href="#hero" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-primary text-primary hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg">맨 위로</span>
+          <a href="#hero" data-component-type="button" class="inline-flex items-center justify-center rounded-full border border-primary text-primary hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] transition-colors duration-cta-state ease-cta-state">
+            <span class="font-label text-label-lg">맨 위로</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 미니멀 푸터 (Soft Gray #F5F5F7) -->
   <footer class="bg-light-surface-container border-t border-light-outline px-page-margin py-gutter-xl">
     <div class="max-w-[1080px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-light-on-surface-variant">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm">Copyright © 2026 ARCE Precision AI. All rights reserved.</p>
+      <p class="font-label text-label-sm">Copyright © 2026 ARCE Precision AI. All rights reserved.</p>
       <div class="flex items-center gap-gutter-lg">
         <a href="#hero" class="font-label text-label-sm hover:text-light-on-surface transition-colors">마인드맵</a>
         <a href="#engine" class="font-label text-label-sm hover:text-light-on-surface transition-colors">오비탈 엔진</a>
@@ -1040,7 +671,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
-  <!-- 상세 패널 (#panel, 원본 유지) -->
   <div id="panel">
     <div class="bar">
       <span id="ptitle"></span>
@@ -1052,20 +682,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <!-- 뒤로가기 & 테마 전환 버튼 (원본 유지) -->
   <button id="back2" aria-label="이전">←</button>
   <button id="theme">DARK</button>
   <div id="wipe"></div>
 
   <script>
-    /* =========================================================
-       1. 노드 데이터 (원본 전체 TREE 데이터 100% 보존)
-       ========================================================= */
-
-    const leaves = (a, b) => Array.from({ length: b - a + 1 }, (_, k) => ({
-      name: `문항 ${a + k}`,
-      small: true,
-    }));
+    /* 1. 노드 데이터 */
+    const leaves = (a, b) => Array.from({ length: b - a + 1 }, (_, k) => ({ name: `문항 ${a + k}`, small: true }));
 
     const countNode = total => {
       const g = total / 5;
@@ -1093,21 +716,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const TREE = [
       { name: '시험 범위 분석', kids: [
-        { name: '시험 범위 입력', kids: [
-          { name: '직접 입력' }, { name: '파일 업로드' }, { name: '단원 선택' },
-        ]},
-        { name: '핵심 개념 정리', kids: [
-          { name: '개념 목록' }, { name: '개념 상세 설명' },
-        ]},
-        { name: '중요도 분석', kids: [
-          { name: '단원별 중요도' }, { name: '출제 빈도 분석' },
-        ]},
+        { name: '시험 범위 입력', kids: [{ name: '직접 입력' }, { name: '파일 업로드' }, { name: '단원 선택' }] },
+        { name: '핵심 개념 정리', kids: [{ name: '개념 목록' }, { name: '개념 상세 설명' }] },
+        { name: '중요도 분석', kids: [{ name: '단원별 중요도' }, { name: '출제 빈도 분석' }] },
         { name: '출제 예상 분석' },
       ]},
       { name: '시험 생성', kids: [
-        { name: '시험 종류 선택', kids: [
-          { name: '실전 모의고사' }, { name: '단원별 시험' }, { name: '약점 보완 시험' },
-        ]},
+        { name: '시험 종류 선택', kids: [{ name: '실전 모의고사' }, { name: '단원별 시험' }, { name: '약점 보완 시험' }] },
         { name: '예상 문제 생성' },
         { name: '난이도 선택', kids: DIFFICULTY },
         { name: '개인별 시험 설정' },
@@ -1120,9 +735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ]},
       { name: '취약점 진단', kids: [
         { name: '오답 분석', kids: [{ name: '오답 목록' }, { name: '오답 원인 분류' }] },
-        { name: '취약 개념 발견', kids: [
-          { name: '개념별 정답률' }, { name: '취약 단원 목록' },
-        ]},
+        { name: '취약 개념 발견', kids: [{ name: '개념별 정답률' }, { name: '취약 단원 목록' }] },
         { name: '잘한 부분과 부족한 부분 구분' },
         { name: '사고력 및 문제 해결력 분석', kids: [
           { name: '논리적 사고' }, { name: '분석적 사고' }, { name: '문제 해결' },
@@ -1132,9 +745,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ]},
       { name: '학습 계획 및 실천', kids: [
         { name: '학습 계획', kids: [{ name: '목표 설정' }, { name: '기간별 계획' }] },
-        { name: '오늘의 학습', kids: [
-          { name: '오늘의 목표' }, { name: '오늘의 과제' },
-        ]},
+        { name: '오늘의 학습', kids: [{ name: '오늘의 목표' }, { name: '오늘의 과제' }] },
         { name: '예습' },
         { name: '복습', kids: [{ name: '오답 복습' }, { name: '반복 학습' }] },
         { name: '학습 진도 관리' },
@@ -1144,9 +755,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { name: '성적 추이 및 성장 분석' },
         { name: '목표 달성률' },
       ]},
-      { name: 'AI 학습 지원', kids: [
-        { name: '개념 질문' }, { name: '해설 요청' }, { name: '학습 방향 제안' },
-      ]},
+      { name: 'AI 학습 지원', kids: [{ name: '개념 질문' }, { name: '해설 요청' }, { name: '학습 방향 제안' }] },
+      { name: '로그인', open: 'auth' },
     ];
 
     const MENU_PATHS = {
@@ -1166,10 +776,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     ];
     const DEFAULT_C = ['rgba(0,113,227,.10)', 'rgba(0,119,237,.06)', 'rgba(29,29,31,.04)'];
 
-    /* =========================================================
-       2. 공통 요소 (원본 유지)
-       ========================================================= */
-
+    /* 2. 공통 요소 */
     const NS = 'http://www.w3.org/2000/svg';
     const $ = id => document.getElementById(id);
     const mk = (tag, attrs, parent) => {
@@ -1195,10 +802,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     let path = [];
 
-    /* =========================================================
-       3. 위치 계산 & 그리기 (원본 유지)
-       ========================================================= */
-
+    /* 3. 위치 계산 & 그리기 */
     const ringPos = (i, n, isRoot) => {
       const a = (-90 + i * 360 / n) * Math.PI / 180;
       const rx = isRoot ? ROOT_RX : CHILD_RX;
@@ -1245,10 +849,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       nd.addEventListener('click', goBack);
     };
 
-    /* =========================================================
-       4. 화면 전환 (원본 유지)
-       ========================================================= */
-
+    /* 4. 화면 전환 */
     const kidsOf = node => node.kids || [];
 
     const setConcept = idx => {
@@ -1283,7 +884,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     };
 
     const onNodeTap = node => {
-      if (node.open === 'auth') return openAuth();
+      if (node.open === 'auth') return openLogin();
       if (kidsOf(node).length) {
         path.push(node);
         render();
@@ -1311,10 +912,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       render();
     };
 
-    /* =========================================================
-       5. 패널 / 메뉴 / 로그인 창 (원본 유지)
-       ========================================================= */
-
+    /* 5. 패널 / 메뉴 */
     const openDetail = node => {
       $('ptitle').textContent = node.name;
       $('dtitle').textContent = node.name;
@@ -1335,24 +933,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         openPath(MENU_PATHS[b.dataset.m] || []);
       };
     });
-
     $('back2').onclick = goBack;
 
-    const openAuth = () => $('auth').classList.add('on');
-    $('authBtn').onclick = openAuth;
-    $('heroStartBtn').onclick = openAuth;
-    $('bottomStartBtn').onclick = openAuth;
-    $('authClose').onclick = () => $('auth').classList.remove('on');
-    document.querySelectorAll('#auth .tabs button').forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll('#auth .tabs button').forEach(x => x.classList.toggle('on', x === b));
-        $('submit').textContent = b.dataset.t === 'login' ? '로그인' : '회원가입';
-      };
-    });
-    $('submit').onclick = () => {
-      $('authMsg').textContent = '인증 서버가 아직 연결되지 않아 로그인할 수 없습니다.';
+    /* 6. 로그인 (해시 #login 으로 라우팅) */
+    const showLoginPage = on => {
+      const page = $('loginPage');
+      if (on) {
+        page.hidden = false;
+        requestAnimationFrame(() => page.classList.add('on'));
+        setTimeout(() => $('identifier').focus(), 200);
+      } else {
+        page.classList.remove('on');
+        setTimeout(() => { page.hidden = true; }, 300);
+      }
     };
 
+    const openLogin = () => {
+      if (location.hash !== '#login') location.hash = 'login';
+    };
+    const closeLogin = () => {
+      if (location.hash === '#login') history.pushState('', document.title, location.pathname + location.search);
+      showLoginPage(false);
+    };
+
+    const syncRoute = () => showLoginPage(location.hash === '#login');
+    window.addEventListener('hashchange', syncRoute);
+
+    $('authBtn').onclick = openLogin;
+    $('heroStartBtn').onclick = openLogin;
+    $('bottomStartBtn').onclick = openLogin;
+    $('loginBack').onclick = closeLogin;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLogin(); });
+
+    const LOGIN_MESSAGES = {
+      INVALID_CREDENTIALS: '아이디(또는 이메일) 또는 비밀번호가 올바르지 않습니다.',
+      EMAIL_NOT_VERIFIED: '이메일 인증이 완료되지 않았습니다. 받은 메일함의 인증 링크를 확인해 주세요.',
+      TOO_MANY_ATTEMPTS: '로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+      ACCOUNT_INACTIVE: '비활성 상태의 계정입니다. 고객센터에 문의해 주세요.',
+    };
+
+    const loginForm = $('loginForm');
+    const loginMsg = $('loginMsg');
+    const submitBtn = $('submitBtn');
+
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      loginMsg.textContent = '';
+
+      const identifier = loginForm.identifier.value.trim();
+      const password = loginForm.password.value;
+      if (!identifier || !password) {
+        loginMsg.textContent = '아이디(또는 이메일)와 비밀번호를 입력해 주세요.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '로그인 중…';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password, remember: loginForm.remember.checked }),
+        });
+        if (res.ok) {
+          location.href = '/';
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        loginMsg.textContent = LOGIN_MESSAGES[data.code] || '로그인에 실패했습니다. 다시 시도해 주세요.';
+        loginForm.password.value = '';
+      } catch {
+        loginMsg.textContent = '네트워크 연결을 확인해 주세요.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '로그인';
+      }
+    });
+
+    /* 테마 전환 */
     const theme = $('theme');
     const wipe = $('wipe');
     theme.onclick = () => {
@@ -1365,16 +1024,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }, 420);
     };
 
-    /* =========================================================
-       6. AI 연결 (실제 ARCE 기능에서 사용 - 원본 100% 유지)
-       ========================================================= */
-
-    const AI_TEXT = {
-      checking: 'AI 확인 중',
-      busy: 'AI 응답 중',
-      online: 'AI 연결됨',
-      offline: 'AI 연결 안됨',
-    };
+    /* 7. AI 연결 상태 */
+    const AI_TEXT = { checking: 'AI 확인 중', busy: 'AI 응답 중', online: 'AI 연결됨', offline: 'AI 연결 안됨' };
     const setAiStatus = state => {
       aiEl.textContent = AI_TEXT[state];
       aiEl.classList.remove('online', 'offline', 'busy');
@@ -1405,7 +1056,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setAiStatus('offline');
         throw new Error('네트워크 연결을 확인해 주세요.');
       }
-
       let data;
       try {
         data = await res.json();
@@ -1413,19 +1063,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setAiStatus('offline');
         throw new Error(`서버 응답 오류 (HTTP ${res.status})`);
       }
-
       if (!res.ok || !data.success) {
         setAiStatus('offline');
         throw new Error(data.error || 'AI 연결에 실패했습니다.');
       }
-
       setAiStatus('online');
       return data.answer;
     };
 
-    /* =========================================================
-       7. Scrollytelling Reveal (스크롤 시에만 활성화)
-       ========================================================= */
+    /* 8. 스크롤 reveal */
     const reveals = document.querySelectorAll('.reveal');
     let scrollArmed = false;
     const armScrollReveal = () => {
@@ -1450,10 +1096,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     };
     window.addEventListener('scroll', armScrollReveal, { once: true, passive: true });
 
-    /* =========================================================
-       8. 인트로 & 시작 (원본 타이밍 유지)
-       ========================================================= */
-
+    /* 9. 인트로 & 시작 */
     setTimeout(() => logo.classList.add('show'), 50);
     setTimeout(() => logo.classList.add('shrink'), 1200);
     setTimeout(() => document.body.classList.add('b'), 1200);
@@ -1463,10 +1106,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }, 2800);
 
     checkAiOnLoad();
+    syncRoute();
 
-    /* =========================================================
-       [MOTION] 9. 모션 레이어 (기존 로직은 건드리지 않고 추가만)
-       ========================================================= */
+    /* 10. 스크롤 패럴랙스 & 헤더 */
     (() => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -1474,7 +1116,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const hero = $('hero');
       const imgs = [...document.querySelectorAll('#engine img, #showcase img')];
 
-      /* 스크롤 연동: rAF 1프레임당 1회 (패럴랙스 + 헤더 임계값) */
       let ticking = false;
       const update = () => {
         ticking = false;
@@ -1494,40 +1135,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       update();
-
-      /* reveal 스태거: 기존 IntersectionObserver(1회·unobserve)는 그대로 두고,
-         is-visible 이 붙는 순간 형제 순서대로 지연만 부여 */
-      const revealList = [...document.querySelectorAll('.reveal')];
-      revealList.forEach(el => {
-        const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-        el._rd = Math.min(sibs.indexOf(el), 4) * 90;
-      });
-      let remaining = revealList.length;
-      const mo = new MutationObserver(list => {
-        list.forEach(m => {
-          const el = m.target;
-          if (el._done || !el.classList.contains('is-visible')) return;
-          el._done = true;
-          if (!reduce.matches) el.style.transitionDelay = el._rd + 'ms';
-          setTimeout(() => {
-            el.style.transitionDelay = '';
-            el.classList.add('settled');
-          }, el._rd + 900);
-          if (--remaining <= 0) setTimeout(() => mo.disconnect(), 1500);
-        });
-      });
-      revealList.forEach(el => mo.observe(el, { attributes: true, attributeFilter: ['class'] }));
-
-      /* 탭/모달 전환: 기존 onclick 로직은 그대로, 텍스트 교체 시 페이드만 재생 */
-      const replay = el => {
-        if (!el || reduce.matches) return;
-        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
-      };
-      document.querySelectorAll('#auth .tabs button').forEach(b =>
-        b.addEventListener('click', () => replay($('submit'))));
-      $('submit').addEventListener('click', () => replay($('authMsg')));
     })();
   </script>
-
-
-</body></html>
+</body>
+</html>
