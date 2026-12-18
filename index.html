@@ -534,8 +534,8 @@
 <div id="stage">
   <svg id="map" class="layer" viewBox="-500 -500 1000 1000">
     <g id="guide">
-      <ellipse rx="210" ry="210" fill="none" stroke="var(--guide-ring)" stroke-width="1.5" stroke-dasharray="4 6"></ellipse>
-      <ellipse rx="370" ry="330" fill="none" stroke="var(--guide-ring)" stroke-width="1"></ellipse>
+      <circle r="210" fill="none" stroke="var(--guide-ring)" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+      <circle r="330" fill="none" stroke="var(--guide-ring)" stroke-width="1"></circle>
     </g>
   </svg>
   <div id="logo">
@@ -599,6 +599,7 @@
 /* =========================================================
    1. 노드 데이터 (여기만 수정하면 마인드맵이 자동으로 바뀜)
    - kids: 하위 노드 배열 (없으면 최하위 노드)
+   - open: 'auth'면 로그인 창 열기
    - detail: 상세 패널에 보일 설명
    - small: 문항 노드처럼 작은 크기로 표시
    ========================================================= */
@@ -711,13 +712,7 @@ const CONCEPTS = [
 const DEFAULT_C = ['rgba(24,88,214,.22)', 'rgba(14,165,233,.16)', 'rgba(179,197,255,.12)'];
 
 /* =========================================================
-   2. AI 서버 주소 (Cloudflare Worker 배포 주소로 바꾸기)
-   ========================================================= */
-
-const API_URL = 'https://여기에-워커주소.workers.dev';
-
-/* =========================================================
-   3. 공통 요소
+   2. 공통 요소
    ========================================================= */
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -737,23 +732,22 @@ const atmo = $('atmo');
 const svc = $('svc');
 const aiEl = $('ai');
 
-const ROOT_RX = 370;                     // 1차 노드 가로 반지름
-const ROOT_RY = 330;                     // 1차 노드 세로 반지름
+const ROOT_R = 330;                      // 1차 노드 반지름
 const CHILD_RX = 360, CHILD_RY = 290;    // 하위 노드 타원 반지름
-const ROOT_SIZE = { w: 260, h: 84 };
+const ROOT_SIZE = { w: 300, h: 84 };
 const NODE_SIZE = { w: 240, h: 70 };
 const SMALL_SIZE = { w: 150, h: 52 };
 
 let path = [];                           // 현재 열려 있는 노드 경로
 
 /* =========================================================
-   4. 위치 계산 & 그리기
+   3. 위치 계산 & 그리기
    ========================================================= */
 
 const ringPos = (i, n, isRoot) => {
   const a = (-90 + i * 360 / n) * Math.PI / 180;
-  const rx = isRoot ? ROOT_RX : CHILD_RX;
-  const ry = isRoot ? ROOT_RY : CHILD_RY;
+  const rx = isRoot ? ROOT_R : CHILD_RX;
+  const ry = isRoot ? ROOT_R : CHILD_RY;
   return { x: Math.round(rx * Math.cos(a)), y: Math.round(ry * Math.sin(a)) };
 };
 
@@ -797,7 +791,7 @@ const drawCenter = node => {
 };
 
 /* =========================================================
-   5. 화면 전환
+   4. 화면 전환
    ========================================================= */
 
 const kidsOf = node => node.kids || [];
@@ -834,6 +828,7 @@ const render = () => {
 };
 
 const onNodeTap = node => {
+  if (node.open === 'auth') return openAuth();
   if (kidsOf(node).length) {
     path.push(node);
     render();
@@ -862,7 +857,7 @@ const openPath = names => {
 };
 
 /* =========================================================
-   6. 패널 / 메뉴 / 로그인 창
+   5. 패널 / 메뉴 / 로그인 창
    ========================================================= */
 
 const openDetail = node => {
@@ -914,7 +909,7 @@ theme.onclick = () => {
 };
 
 /* =========================================================
-   7. AI 연결
+   6. AI 연결 (실제 ARCE 기능에서 사용)
    ========================================================= */
 
 const AI_TEXT = {
@@ -932,7 +927,7 @@ const setAiStatus = state => {
 const checkAiOnLoad = async () => {
   setAiStatus('checking');
   try {
-    const res = await fetch(API_URL + '/health');
+    const res = await fetch('/api/gemini', { method: 'GET' });
     const data = await res.json();
     setAiStatus(res.ok && data.configured ? 'online' : 'offline');
   } catch {
@@ -944,7 +939,7 @@ window.ARCE_AI = async function (prompt, task = 'general') {
   setAiStatus('busy');
   let res;
   try {
-    res = await fetch(API_URL + '/', {
+    res = await fetch('/api/gemini', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt, task }),
@@ -972,7 +967,7 @@ window.ARCE_AI = async function (prompt, task = 'general') {
 };
 
 /* =========================================================
-   8. 인트로 & 시작
+   7. 인트로 & 시작
    ========================================================= */
 
 setTimeout(() => logo.classList.add('show'), 50);
