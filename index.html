@@ -146,6 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html, body {
       margin: 0; background: var(--bg); color: var(--fg);
       font-family: 'Noto Sans KR', 'Instrument Sans', sans-serif; overflow-x: hidden;
+      word-break: keep-all; overflow-wrap: break-word;
       transition: background-color 0.35s ease, color 0.35s ease; -webkit-font-smoothing: antialiased;
     }
 
